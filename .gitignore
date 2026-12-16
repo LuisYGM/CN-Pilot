@@ -26,12 +26,7 @@ kilo.local.jsonc
 .kilo/mcp.json
 **/.kilo/mcp.json
 /.cn-pilot/runtime/
-
-# Maintainer evaluation outputs and prototype studies (local-only)
-/artefactos/agent-evals/runs/
-/artefactos/diseno/mejora-006b/
-/artefactos/diseno/mejora-006c/
-/artefactos/diseno/006d-fidelity/
+# Ignora configuraciones históricas privadas aunque ya no se utilicen.
 
 # Dependencies / caches
 node_modules/

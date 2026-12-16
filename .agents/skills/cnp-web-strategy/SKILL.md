@@ -39,7 +39,7 @@ El flujo es iterativo, no una puerta de fases rígida: `DISCOVER → SYNTHESIZE 
 6. Asigna URLs descriptivas, cortas cuando sea práctico, estables y sin stuffing, fechas o IDs arbitrarios. La jerarquía solo se usa si ayuda. En sitios publicados, preservar URLs es el default cuando el beneficio no justifica el cambio; cambiar una URL requiere análisis de transición y aprobación, nunca cambia slugs publicados automáticamente.
 7. Convierte la arquitectura en necesidades de contenido (mensaje, puntos de apoyo, pruebas requeridas, CTA y dependencias), no redactes copy final automáticamente.
 8. En MIGRATION, conserva cobertura y procedencia del baseline; propone decisiones `KEEP`, `IMPROVE`, `MERGE`, `REDIRECT`, `RETIRE` o `REVIEW`, mapping old→new y redirect plan solo donde haya cambio real y equivalencia de intención. Ausencia de métricas no equivale a cero. No ejecutes redirects ni sugieras chains o redirecciones masivas a Home.
-9. Entrega a la disciplina pertinente únicamente consecuencias técnicas reales: CPT, taxonomías, templates dinámicos, rutas, filtros/búsqueda, modelo de datos, integraciones o arquitectura multilingüe. Una entidad de contenido no implica CPT.
+9. Registra únicamente consecuencias técnicas reales: CPT, taxonomías, templates dinámicos, rutas, filtros/búsqueda, modelo de datos, integraciones o arquitectura multilingüe. Una entidad de contenido no implica CPT.
 
 ### Investigación y casos condicionados
 
@@ -70,7 +70,7 @@ Las plantillas en `.cn-pilot/plantillas/estrategia/` son estructuras iniciales o
 
 Tras aprobar Strategy, `cnp-content-page` y `cnp-content-blog-seo` pueden usar el pack para producir copy en `artefactos/contenido/paginas/` y `artefactos/contenido/blog/`; no muevas copy final a `artefactos/contenido/estrategia/`. Mantén: `Final Content → Creative Direction → Prototype`. `cnp-technical-seo` recibe solo implicaciones aprobadas de URL, canonical, redirects, indexación, sitemap, schema ownership, paginación e idiomas. Strategy no implementa SEO técnico. En proyectos existentes preserva el layout editorial/documental vigente.
 
-Distribuye fuentes: `PROYECTO.md` → facts about the project; `REQUISITOS.md` → scope and acceptance; `artefactos/contenido/estrategia/` → approved editorial/search architecture when created; `artefactos/contenido/paginas/` y `artefactos/contenido/blog/` → copy; `artefactos/documentacion/arquitectura/` → technical architecture. No crees un documento obligatorio adicional ni registres keywords individualmente en `DECISIONES.md`. Si aparece un entregable significativo, la disciplina pertinente mantiene `ARTEFACTOS.md` conforme a sus reglas; una respuesta acotada puede quedarse en la sesión.
+Distribuye fuentes: `PROYECTO.md` → facts about the project; `REQUISITOS.md` → scope and acceptance; `artefactos/contenido/estrategia/` → approved editorial/search architecture when created; `artefactos/contenido/paginas/` y `artefactos/contenido/blog/` → copy; `artefactos/documentacion/arquitectura/` → technical architecture. No crees un documento obligatorio adicional ni registres keywords individualmente en `DECISIONES.md`. Si aparece un entregable significativo, actualiza `ARTEFACTOS.md` conforme a sus reglas; una respuesta acotada puede quedarse en la sesión.
 
 ## Comprobación de cierre
 

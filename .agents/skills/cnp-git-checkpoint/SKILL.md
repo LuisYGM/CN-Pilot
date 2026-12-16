@@ -1,19 +1,10 @@
 ---
 name: cnp-git-checkpoint
-description: Preparar un checkpoint Git seguro: inspeccionar status/diff, verificar cambios, agrupar unidades lógicas y generar commits Conventional Commits con descripción siempre en español. Úsala antes de crear commits.
+description: Preparar o crear commits locales seguros, revisar cambios y recuperar el estado Git sin mezclar trabajo ajeno ni publicar.
 ---
 
-# git-checkpoint
+# Git y continuidad
 
-1. Comprueba si existe repositorio Git.
-2. Si no existe, no ejecutes `git init`: informa que esta skill no aplica y devuelve el control para verificar archivos directamente.
-3. Si existe, ejecuta `git status` y `git diff`.
-4. Detecta secretos/cambios accidentales.
-5. Agrupa unidades lógicas.
-6. Verifica pruebas si corresponde.
-7. Stagea solo cambios relacionados.
-8. Genera mensaje desde el diff.
-9. Commit en español.
-10. Confirma hash/estado final.
+Si existe Git, inspecciona rama, status, diff e índice antes de editar o crear commits. No inicialices Git por rutina. Conserva cambios ajenos; evita secretos, datos privados y temporales. Agrupa cambios por unidad lógica, verifica lo afectado y stagea solo rutas pertinentes. Usa Conventional Commits con descripción en español. Comprueba hash y estado final. El commit local no implica push ni publicación.
 
-No hacer push.
+Si una interrupción deja trabajo pendiente, registra en ESTADO.md el punto de continuidad y contrástalo con los archivos y Git al retomar. No crees un registro por cada acción.

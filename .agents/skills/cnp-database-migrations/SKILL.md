@@ -18,7 +18,7 @@ Actívala ante cambios de esquema, transformación de datos, migración de estad
 5. **Ante timeout, reset o fallo parcial: STOP.** Relee el estado persistido y el marcador/progreso; establece qué partes se aplicaron antes de escoger rollback o forward recovery. Nunca reinicies una migración parcialmente aplicada sin comprobar que es repetible y segura.
 6. **Verifica datos y aplicación:** según cambio, contrasta counts, constraints, relaciones, muestras, valores transformados, invariantes e integridad, y compatibilidad del código lector/escritor. Un exit code cero no demuestra consistencia. Registra versión aplicada, resultado, cobertura de verificación y limitaciones durables.
 
-Si afecta datos personales, auth, permisos, pagos, secretos u otra superficie sensible, enruta también a `cnp-security-review` por; no dupliques su checklist aquí. Documenta plan/resultado en un artefacto solo si es entregable, durable o necesario para recuperación posterior.
+Si afecta datos personales, auth, permisos, pagos, secretos u otra superficie sensible, consulta también `cnp-security-review` según el riesgo; no dupliques su checklist aquí. Documenta plan/resultado en un artefacto solo si es entregable, durable o necesario para recuperación posterior.
 
 ## Compatibilidad expand/contract y backfills
 

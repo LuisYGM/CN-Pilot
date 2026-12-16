@@ -9,6 +9,7 @@
 - Título:
 - Descripción:
 - Slug:
+- Keyword principal:
 
 ## Hero
 ### H1

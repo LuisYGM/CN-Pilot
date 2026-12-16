@@ -51,4 +51,4 @@ Ante feature/sintaxis/concurrencia/retry/retención/planes/capabilities/hosting 
 
 Evita: plataforma para todo; polling sin razón cuando exista evento fiable; fire-and-forget crítico; retries infinitos; falta de dedup; fallo parcial silencioso; credenciales hardcoded; test real en producción; source of truth ambiguo; loops bidireccionales; workflow monolítico irrecuperable; solapamiento de cron ignorado.
 
-Mantén un solo owner técnico (`desarrollador` por defecto); la disciplina pertinente solo ante decisión estructural material. Colabora con `cnp-api-integration`, `cnp-wordpress`, `cnp-woocommerce`, `cnp-database-migrations`, `cnp-deploy-wordpress`, `cnp-security-review` y `cnp-source-grounded-development` únicamente si sus responsabilidades/triggers aplican; no las actives en bloque.
+Identifica una fuente de verdad técnica y operativa; resuelve las decisiones de arquitectura según el riesgo. Colabora con `cnp-api-integration`, `cnp-wordpress`, `cnp-woocommerce`, `cnp-database-migrations`, `cnp-deploy-wordpress`, `cnp-security-review` y `cnp-source-grounded-development` únicamente si sus responsabilidades/triggers aplican; no las actives en bloque.

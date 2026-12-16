@@ -5,8 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const REQUIRED = [
   "AGENTS.md", ".cn-pilot/NUCLEO.md", ".cn-pilot/config/responsive.json",
-  ".cn-pilot/documentacion/EMPIEZA-AQUI.md", ".cn-pilot/documentacion/SKILLS-Y-CAPACIDADES.md",
-  ".cn-pilot/documentacion/SEGURIDAD.md",
+  ".cn-pilot/qa/README.md", "README.md", ".gitignore",
 ];
 const OPTIONAL = "recursos/README.md";
 
@@ -60,6 +59,9 @@ function validateSkills(root) {
       }
     };
     walk(folder);
+    for (const match of body.matchAll(/\bcnp-[a-z0-9-]+\b/g)) {
+      if (!names.includes(match[0])) problems.push(relative + ": " + match[0]);
+    }
   }
   return { count: names.length, problems: [...new Set(problems)] };
 }
@@ -80,8 +82,11 @@ export function runCoreChecks(rootDir = ROOT) {
     scaffold.code === "ENOENT" ? "WARN" : "FAIL");
   const skills = validateSkills(root);
   add("skills.native", skills.problems.length === 0, skills);
-  const ignored = read(root, ".gitignore").split(/\r?\n/).includes("/.cn-pilot/runtime/");
-  add("runtime.gitignore", ignored, { path: ".gitignore" });
+  const ignored = read(root, ".gitignore").split(/\r?\n/).includes(".env");
+  add("secrets.gitignore", ignored, { path: ".gitignore" });
+  const legacy = [".kilo", ".codex/agents", ".cn-pilot/update", ".cn-pilot/adapters", "kilo.jsonc", ".kiloignore"]
+    .filter((item) => fs.lstatSync(path.join(root, item), { throwIfNoEntry: false }));
+  add("core.noLegacy", legacy.length === 0, { legacy });
 
   const findings = checks.filter((item) => item.status !== "PASS")
     .map(({ id, status, details }) => ({ id, status, ...details }));

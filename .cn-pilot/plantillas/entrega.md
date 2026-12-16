@@ -1,39 +1,15 @@
-# Documentación de entrega del proyecto
+# Entrega del proyecto
 
-Completar solo las secciones aplicables al punto de entrega acordado.
+Completa solo lo necesario para que otra persona pueda utilizar y mantener el resultado.
 
-## Resumen del proyecto
-## Fidelidad alcanzada
-Referencia estructural / Propuesta visual / Referencia final de implementación
+## Resultado y alcance
+Entregables, ubicaciones y estado real.
 
-## Elementos provisionales y validaciones pendientes
-## Adaptaciones entre diseño e implementación
-## Mapa de artefactos
-Referencia: `ARTEFACTOS.md`
+## Fuentes y entorno
+Stack, fuentes editables, destinos, dependencias y comandos pertinentes.
 
-## Alcance cubierto por el repositorio
-## Punto de entrega
-## Destino por entregable
-## Stack
-## Repositorio
-## Control de versiones (si aplica)
-## Fuentes de verdad
-## Entornos
-## Arquitectura
-## Dependencias
-## Motion e interacción material (si aplica)
-- Intent, states/sequences aprobados y referencias/fidelity:
-- Responsive y reduced-motion:
-- Capability Product elegida/justificada y razón; integración/lifecycle/cleanup:
-- QA de interaction, accessibility, runtime y performance:
-## Convención responsive o breakpoints vigentes
-## Continuación manual o mediante integración/MCP
-## Despliegue
-## Copias de seguridad
-## Mantenimiento
-## Riesgos conocidos
-## Trabajo pendiente
-## Trabajo fuera de alcance
-## Propiedad de accesos
+## Evidencia y decisiones
+Pruebas, fidelidad a referencias cuando aplique, restricciones y decisiones que se deban conservar.
 
-Listar accesos que deben conservarse, nunca contraseñas o tokens.
+## Operación y continuidad
+Publicación, recuperación, mantenimiento y pendientes según el riesgo. Identifica accesos necesarios sin copiar secretos.

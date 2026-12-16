@@ -4,14 +4,14 @@
 
 ## Resultados y comportamiento esperado
 
-- Pending.
+- Por definir.
 
 ## Restricciones y criterios de aceptación
 
-- Pending.
+- Por definir.
 
 ## Fuera de alcance o dependencias materiales
 
-- Pending.
+- Por definir.
 
 Distingue entregables solo cuando lo necesiten. No dupliques el contexto de `PROYECTO.md` ni las aprobaciones de `DECISIONES.md`.

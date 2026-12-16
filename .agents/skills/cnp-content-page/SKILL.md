@@ -15,7 +15,7 @@ description: Crear contenido estructurado para páginas web antes o durante el d
 
 ### Content Enrichment Opportunity
 
-Cuando la persona responsable enrute una oportunidad de enriquecimiento autorizada para esta página, reorganiza/expande únicamente con hechos confirmados: por ejemplo explicar proceso/servicios, FAQ sustentada, transición, framing, narrativa o contenido educativo. No rellenes con hechos/claims nuevos. Si un hecho factual (clientes, cifras, certificaciones, resultados, proyectos, garantías, precios, experiencia, coverage, etc.) mejoraría materialmente confianza/conversión y falta evidencia, comunica un gap concreto a la persona responsable para una pregunta agrupada; no hagas un cuestionario. `Decide tú` delega estructura y copy derivable dentro del scope, no claims ni expansión de autorización.
+Cuando el encargo permita enriquecer el contenido de la página, reorganiza/expande únicamente con hechos confirmados: por ejemplo explicar proceso/servicios, FAQ sustentada, transición, framing, narrativa o contenido educativo. No rellenes con hechos/claims nuevos. Si un hecho factual (clientes, cifras, certificaciones, resultados, proyectos, garantías, precios, experiencia, coverage, etc.) mejoraría materialmente confianza/conversión y falta evidencia, comunica un gap concreto a la persona responsable para una pregunta agrupada; no hagas un cuestionario. `Decide tú` delega estructura y copy derivable dentro del scope, no claims ni expansión de autorización.
 
 En greenfield guarda la fuente editable en `artefactos/contenido/paginas/`; crea la ruta solo si existe el primer artefacto. En proyectos existentes conserva el destino editorial vigente. Si los permisos lo impiden, reporta el bloqueo y no la reubiques.
 

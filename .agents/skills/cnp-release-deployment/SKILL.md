@@ -9,7 +9,7 @@ Prepara el build y el artefacto con el alcance autorizado. Para WordPress usa cn
 
 ## Autorización y clasificación
 
-Activa ante petición real de publicar/releasear una aplicación static, PHP custom, Laravel, Node, React/Vite u otro stack/hosting; confirma el método durante preflight si no está definido. No se activa por commit, push, build de desarrollo, mención incidental de “release” ni mantenimiento local. Separa explícitamente `commit ≠ push ≠ build ≠ release ≠ deploy ≠ migration`: commit local sigue Core; push y deploy requieren autorización propia e inequívoca, sin suponerla del permiso de preparar release. El usuario prefiere push manual; nunca push automático.
+Activa ante petición real de publicar/releasear una aplicación static, PHP custom, Laravel, Node, React/Vite u otro stack/hosting; confirma el método durante preflight si no está definido. No se activa por commit, push, build de desarrollo, mención incidental de “release” ni mantenimiento local. Separa explícitamente `commit ≠ push ≠ build ≠ release ≠ deploy ≠ migration`: el commit local sigue el flujo Git acordado; push y deploy requieren autorización propia e inequívoca, sin suponerla del permiso de preparar release. No publiques ni hagas push sin autorización explícita.
 
 ## Preflight proporcional
 

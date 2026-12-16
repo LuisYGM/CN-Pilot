@@ -7,6 +7,7 @@
 - Título:
 - Descripción:
 - Slug:
+- Keyword principal:
 
 ## Estructura
 

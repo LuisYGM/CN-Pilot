@@ -32,7 +32,7 @@ No fijes `max-width` universal (1400px incluido), un Container por cada hijo ni 
 
 Elige elementos nativos por significado: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`, listas, `form`, `button` y `a` cuando representen su función. Mantén la jerarquía de headings por estructura del documento, no por apariencia CSS; `button` es una acción y `a` navega. Prefiere semántica nativa antes de ARIA y no sacrifiques teclado/editabilidad por conseguir el mismo dibujo. Un `div` es válido si expresa agrupación/layout real.
 
-Elige Grid para distribuir unidades bidimensionales y Flex para flujos lineales cuando corresponda. Un background full-bleed puede coexistir con contenido dentro de un container; el ancho del fondo no obliga a expandir texto/controles. Sticky, overlap, absolutes y layouts interactivos son válidos cuando expresan la Flagship, no reemplazos automáticos de un layout simple.
+Elige Grid para distribuir unidades bidimensionales y Flex para flujos lineales cuando corresponda. Un background full-bleed puede coexistir con contenido dentro de un container; el ancho del fondo no obliga a expandir texto/controles. Sticky, overlap, absolutes y layouts interactivos son válidos cuando expresan la referencia visual, no reemplazos automáticos de un layout simple.
 
 ## Fuente de estilos compartida y de página
 
@@ -73,7 +73,7 @@ Preserva asset, crop, framing, ratio, overlay, placement, art direction, video/p
 
 ## Fidelidad de implementación
 
-La Flagship/UI Kit visualmente aprobado y las referencias dentro de authority/scope son la fuente de verdad. Integra el resultado, no lo rediseña. Puede cambiar Grid/Flex, DOM, class naming o primitives si mantiene materialmente composición, jerarquía, typography, media treatment, interacción, motion, estados, responsive y accesibilidad. Si una limitación técnica exige modificar un aspecto material, devuelve evidencia/opción a la persona responsable antes de desviarte; no simplifiques collage, sticky, split, story, full-bleed o media por comodidad.
+La referencia visual o el UI Kit aprobado y las referencias dentro de authority/scope son la fuente de verdad. Integra el resultado, no lo rediseña. Puede cambiar Grid/Flex, DOM, class naming o primitives si mantiene materialmente composición, jerarquía, typography, media treatment, interacción, motion, estados, responsive y accesibilidad. Si una limitación técnica exige modificar un aspecto material, devuelve evidencia/opción a la persona responsable antes de desviarte; no simplifiques collage, sticky, split, story, full-bleed o media por comodidad.
 
 Un blocker técnico material no autoriza drift silencioso: intenta una traducción equivalente y documenta causa/evidencia. Si aun así altera apariencia, comportamiento o responsive aprobado, detén solo la parte afectada y escala a la persona responsable para resolver la dependencia/approval antes de implementar una alternativa material.
 
@@ -105,9 +105,9 @@ La variedad conserva una identidad compartida: tokens, typography, media languag
 
 Cuando una implementación material ya alcanza fidelity suficiente y antes del cierre, haz una sola pasada focalizada por los archivos tocados: consolida overrides duplicados/patch piles, stale media/crop/responsive rules, reglas duplicadas de imagen responsive, dead styles/scripts, motion/CSS obsoletos, selectors conflictivos o tokens repetidos creados por la tarea, **sin cambiar apariencia ni behavior aprobados**. Si una limpieza cambiaría resultado visible, pide decisión antes de hacerla. Reprueba solo superficies afectadas. No es permiso para refactor general, nueva arquitectura de build ni migración Existing; si el source ya es claro y coherente, omite la pasada.
 
-## Verificación proporcional y fast paths
+## Verificación proporcional
 
-### Implementation Quality Gate (source-only, previo a Browser)
+### Comprobaciones de código
 
 Antes de Browser QA material, revisa solo archivos/regiones recién escritos o cambiados; construye con estas restricciones desde el inicio y corrige aquí defectos determinísticos. Comprueba brevemente si:
 
@@ -117,9 +117,9 @@ Antes de Browser QA material, revisa solo archivos/regiones recién escritos o c
 - media representacional usa sizing responsive y ratio/dimensiones/object-fit que preservan diseño sin deformar; imports/assets apuntan a recursos existentes;
 - markup/estados/semántica, CSS contradictorio/duplicado y dead CSS/JS introducido por la tarea no tienen defectos obvios.
 
-Es un gate breve, no otra fase o auditoría: scope tocado únicamente; no Browser, screenshot, Lighthouse, suite global, reporte largo ni refactor secundario. Width/height explícitos, `100vw`, `white-space: nowrap`, breakpoints, `min-width: 0` y `minmax(0, 1fr)` son decisiones contextuales, no prohibiciones/snippets obligatorios. Approved/Strict preserva fidelidad; Existing aplica guardrails solo a código nuevo/modificado, no refactoriza historia fuera de scope. Luego ejecuta syntax/build/lint/source check existente más barato antes de Browser.
+Elige las comprobaciones pertinentes al código tocado; evita refactors o informes secundarios. Width/height explícitos, `100vw`, `white-space: nowrap`, breakpoints, `min-width: 0` y `minmax(0, 1fr)` son decisiones contextuales, no prohibiciones/snippets obligatorios. Approved/Strict preserva fidelidad; Existing aplica guardrails solo a código nuevo/modificado, no refactoriza historia fuera de scope. Usa los checks existentes de sintaxis, build o lint y el navegador cuando aporten evidencia.
 
-Consulta `cnp-frontend-responsive` cuando el scope modifique responsive y `cnp-accessibility-review` cuando la interacción/accesibilidad se vea afectada. QA comprueba el árbol real, semántica, responsabilidades Section/Container/Column/Block, naming/source de estilos, wrappers justificados, Grid/Flex por intención, responsividad relevante, y fidelity a la Flagship en scope. No exige una suite de browser, benchmark, viewport matrix ni migración completa cuando el cambio no los necesita.
+Consulta `cnp-frontend-responsive` cuando el scope modifique responsive y `cnp-accessibility-review` cuando la interacción/accesibilidad se vea afectada. QA comprueba el árbol real, semántica, responsabilidades Section/Container/Column/Block, naming/source de estilos, wrappers justificados, Grid/Flex por intención, responsividad relevante, y fidelidad a la referencia dentro del alcance. No exige una suite de browser, benchmark, viewport matrix ni migración completa cuando el cambio no los necesita.
 
 ## JavaScript y componentes interactivos
 

@@ -17,11 +17,11 @@ Si una capability o comportamiento de Bricks depende materialmente de versión/a
 
 ## Aplicación focalizada con fuente aprobada
 
-Usa el trigger de `AGENTS.md` y el procedimiento de implementación full stack de `desarrollador`, sin repetirlos como workflow Bricks separado. Preflight identifica target, controles/campos usados, clases/componentes reutilizables, query/pagination y acceso write/preview. Reutiliza schemas ya confirmados salvo cambios de entorno; no consulta controles o rutas de importación que no se usarán.
+Preflight identifica target, controles/campos usados, clases/componentes reutilizables, query/pagination y acceso write/preview. Reutiliza schemas ya confirmados salvo cambios de entorno; no consulta controles o rutas de importación que no se usarán.
 
 Para un Blog con featured, loop y pager, valida primero el conjunto mínimo: featured conserva su item, el loop cambia con pager y la paginación responde correctamente. Resuelve incompatibilidades antes de construir las secciones completas, con las garantías de escritura vigentes. Una página estática no necesita un spike artificial.
 
-Si está disponible `bricks-html-css-to-bricks`, aprovecha solo los hints de mapping pertinentes a la ruta elegida; no reinicies discovery ni investigues importaciones alternativas por rutina. Sus instrucciones de import directo no sustituyen el preflight, las precondiciones del target ni las garantías de. Su disponibilidad no obliga a importar ni crea dependencia del CN Pilot; schema/target y editabilidad siguen gobernando el método.
+Si está disponible `bricks-html-css-to-bricks`, aprovecha solo los hints de mapping pertinentes a la ruta elegida; no reinicies discovery ni investigues importaciones alternativas por rutina. Sus instrucciones de import directo no sustituyen el preflight, las precondiciones del target ni la comprobación de persistencia y editabilidad. Su disponibilidad no obliga a importar ni crea dependencia del CN Pilot; schema/target y editabilidad siguen gobernando el método.
 
 ## Components y APIs de edición
 

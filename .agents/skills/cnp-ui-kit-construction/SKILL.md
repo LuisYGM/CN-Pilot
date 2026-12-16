@@ -1,11 +1,11 @@
 ---
 name: cnp-ui-kit-construction
-description: Construir o ampliar materialmente un UI Kit web, sus foundations, tokens globales y primitives. Obligatoria al crear foundations/design system visual Greenfield o al añadir/cambiar tokens globales de color, tipografía o spacing; no usar para cambios locales de Product ni para consumir un Kit aprobado sin modificarlo.
+description: Construir o ampliar materialmente un UI Kit web, sus foundations, tokens globales y primitives. Útil al crear un sistema visual nuevo o añadir/cambiar tokens globales de color, tipografía o spacing; no usar para cambios locales de Product ni para consumir un Kit aprobado sin modificarlo.
 ---
 
 # ui-kit-construction
 
-Fuente de verdad operativa para crear un UI Kit desde cero y ampliar materialmente uno existente. La dirección visual carga esta skill siempre que aplica; no depende de que la persona mencione «UI Kit». Se usa junto con `cnp-ui-design-system` cuando también se resuelve Creative Direction. No aplica a un color puntual de Product, copy, microcambios frontend que reutilizan un sistema aprobado ni páginas que solo consumen el Kit.
+Fuente de verdad operativa para crear un UI Kit desde cero y ampliar materialmente uno existente. Úsala según el alcance, sin exigir un Kit si no aporta valor. Se usa junto con `cnp-ui-design-system` cuando también se resuelve Creative Direction. No aplica a un color puntual de Product, copy, microcambios frontend que reutilizan un sistema aprobado ni páginas que solo consumen el Kit.
 
 ## Alcance y relación con el sistema visual
 
@@ -13,23 +13,23 @@ Fuente de verdad operativa para crear un UI Kit desde cero y ampliar materialmen
 
 Para public web Greenfield/rediseño material, construye el Kit solo cuando el alcance lo requiera y a partir de la dirección visual ya decidida por la dirección visual; no lo uses para descubrir el lenguaje ni hagas kits por cada alternativa. Una síntesis de opciones se hace solo si la persona pidió combinar direcciones; no es fase de aprobación obligatoria. En app UI, Kit standalone, Existing y Approved/Strict respeta el sistema/fast path vigente. Esta regla solo fija el momento/autoridad del Kit; no amplía sus foundations, primitives, motion, media ni iconografía.
 
-UI Kit es una representación visual navegable/evaluable del Design System, no una Home/landing completa ni un sistema separado. Presenta identidad/logo como specimen `Brand / Identity` y, cuando aplique a public web, Header/Mobile Header/Footer como specimens; no añadas un Hero de marketing, CTA de negocio ficticio, testimonios inventados ni copy comercial solo para llenar el Kit. Usa texto neutral comparable y navegación confirmada/provisional como marca el contrato UI Kit 2.0, sin neutralizar la identidad visual aprobada. Mantén el Kit compacto, fiel al proyecto y sin widgets hipotéticos. En Greenfield ubícalo bajo `artefactos/diseno/ui-kit/`, con archivos shared solo cuando cada uno tenga función real; crea rutas cuando aparezca el artefacto. Conserva fuentes/rutas Existing. En Design-only su source canónico puede residir en el Kit; al existir Product, los tokens/componentes técnicos viven en sus rutas nativas y el Kit debe presentar los mismos valores/variantes desde una fuente única o una traducción controlada, no mantener una copia editable paralela. Product no depende en runtime de `artefactos/`.
+UI Kit es una representación visual navegable/evaluable del Design System, no una Home/landing completa ni un sistema separado. Presenta identidad/logo como specimen `Brand / Identity` y, cuando aplique a public web, Header/Mobile Header/Footer como specimens; no añadas un Hero de marketing, CTA de negocio ficticio, testimonios inventados ni copy comercial solo para llenar el Kit. Usa texto neutral comparable y navegación confirmada/provisional cuando aporte contexto, sin neutralizar la identidad visual aprobada. Mantén el Kit compacto, fiel al proyecto y sin widgets hipotéticos. En Greenfield ubícalo bajo `artefactos/diseno/ui-kit/`, con archivos shared solo cuando cada uno tenga función real; crea rutas cuando aparezca el artefacto. Conserva fuentes/rutas Existing. En Design-only su source canónico puede residir en el Kit; al existir Product, los tokens/componentes técnicos viven en sus rutas nativas y el Kit debe presentar los mismos valores/variantes desde una fuente única o una traducción controlada, no mantener una copia editable paralela. Product no depende en runtime de `artefactos/`.
 
-## UI Kit 2.0 para Public Web
+## UI Kit para sitios públicos
 
 Cuando el trigger sea public web Greenfield/rediseño material con nueva dirección, el Kit aprobado/evaluable incluye los specimens siguientes solo en la medida en que existan o apliquen al proyecto. Esto completa el sistema de diseño; no crea un catálogo enterprise ni define una gramática DOM/CSS de Product.
 
-- **Header + Mobile Header:** muestra la identidad/logo, navegación real/confirmada o IA provisional explícitamente reconocible fuera del canvas, CTAs solo si existen, estados relevantes y su relación con el hero. La adaptación mobile es un diseño usable coherente, no solo ocultar links tras un hamburger genérico. En public web, diseña ambos como navegación persistente desde el Kit/Flagship; el specimen puede ser estático si declara ese contrato.
+- **Header + Mobile Header:** muestra la identidad/logo, navegación real/confirmada o IA provisional explícitamente reconocible fuera del canvas, CTAs solo si existen, estados relevantes y su relación con el hero. La adaptación mobile es un diseño usable coherente, no solo ocultar links tras un hamburger genérico. En public web, diseña ambos como navegación persistente desde el Kit/prototipo de referencia; el specimen puede ser estático si declara ese contrato.
 - **Footer:** representa el cierre visual y navegación/datos confirmados que el proyecto necesite. No inventes contacto, horarios, redes, certificaciones, legal ni claims para completar el specimen.
-- **Media:** declara treatment/crop/ratio y estados pertinentes de los assets que de verdad se usarán. No presentes un slot vacío, caja gris o placeholder en un specimen high-fidelity: todo medio intencional se resuelve con asset final autorizado o la dirección elimina/sustituye el slot conscientemente. Si Flagship depende de un medio material aún sin resolver, no la declares final ni aprobada; continúa lo independiente y escala el gap.
+- **Media:** declara treatment/crop/ratio y estados pertinentes de los assets que de verdad se usarán. No presentes un slot vacío, caja gris o placeholder en un specimen high-fidelity: todo medio intencional se resuelve con asset final autorizado o la dirección elimina/sustituye el slot conscientemente. Si prototipo de referencia depende de un medio material aún sin resolver, no la declares final ni aprobada; continúa lo independiente y escala el gap.
 - **Icon family:** indica una sola familia profesional SVG de iconos funcionales compatible con la identidad/UI y muestra solo los glifos que Product use; prioriza la librería del proyecto o la aportada por el usuario y, si no existe, elige una adecuada (p. ej. Lucide, Phosphor, Tabler) tras verificar fuente/licencia. No uses emojis ni Unicode como iconos improvisados ni muestres atribución salvo obligación de uso. Simple Icons se reserva a logos/marcas cuando proceda. No mezcles packs ni instales dependencies solo para mostrar el Kit; custom SVG se reserva para artwork/identidad, no para reinventar controles comunes sin necesidad real.
-- **Motion System:** muestra solo tokens/convenciones compartidos que se usan (character y familia temporal/easing, calm/reduced-motion rules, si aplican). La secuencia por escena y sus estados ejecutables corresponden a `cnp-motion-interaction` y se demuestran en la Flagship/prototipo cuando el scope lo requiera; no repitas aquí el floor ni crees galería de efectos.
+- **Motion System:** muestra solo tokens/convenciones compartidos que se usan (character y familia temporal/easing, calm/reduced-motion rules, si aplican). La secuencia por escena y sus estados ejecutables corresponden a `cnp-motion-interaction` y se demuestran en la prototipo de referencia/prototipo cuando el scope lo requiera; no repitas secuencias ni crees galerías de efectos.
 
-El Core define cuándo motion forma parte de la experiencia Public Web. El Kit presenta las convenciones de sistema aprobadas; la Flagship demuestra la secuencia concreta cuando sea material. Esto no autoriza dependencias ni sustituye la aprobación humana.
+El movimiento depende de la experiencia y de la intención aprobada. El Kit presenta las convenciones de sistema aprobadas; la prototipo de referencia demuestra la secuencia concreta cuando sea material. Esto no autoriza dependencias ni sustituye la aprobación humana.
 
 ## Application UI y escala del Kit
 
-En Application UI consume `cnp-application-ui` y el sistema aprobado: presenta únicamente shell/navigation, controles de datos, componentes y estados que existan o se necesiten para los flujos reales. Tables, filtros, formularios, vacíos, loading/error, feedback, modals u overlays son opciones condicionadas al producto, nunca una lista que completar. No importes Header/Footer, hero o patrones de public web si la aplicación no los usa. El motion de app sigue el intent y requisitos reales, no el floor de public web por extensión.
+En Application UI consume `cnp-application-ui` y el sistema aprobado: presenta únicamente shell/navigation, controles de datos, componentes y estados que existan o se necesiten para los flujos reales. Tables, filtros, formularios, vacíos, loading/error, feedback, modals u overlays son opciones condicionadas al producto, nunca una lista que completar. No importes Header/Footer, hero o patrones de public web si la aplicación no los usa. El motion de app sigue el intent y requisitos reales, no un patrón de marketing por extensión.
 
 Ajusta la profundidad al proyecto: una landing puede requerir solo foundations/tokens y componentes usados; una web corporativa puede compartir patrones de páginas; una app compleja necesita estados/patrones adicionales solo donde los flujos y datos los demanden. Mantén el sistema suficiente y evolutivo, no una librería enterprise ni un UI Kit genérico. Existing, Approved/Strict y builders conservan su autoridad y representación vigente.
 
@@ -47,7 +47,7 @@ html {
 }
 ```
 
-Esto conserva `1rem = 16px`; no se permite `14px`, `62.5%` ni otra técnica que cambie artificialmente la equivalencia. El texto base usa token real, por ejemplo `body { font-size: var(--text-body); }`, y `--text-body` tiene mínimo de 16px. No asignes tamaño inferior a 16px al root ni al body/base global.
+Esto conserva el tamaño de fuente raíz elegido por el usuario (normalmente `1rem = 16px`); no se permite `14px`, `62.5%` ni otra técnica que cambie artificialmente la equivalencia. El texto base usa token real, por ejemplo `body { font-size: var(--text-body); }`, y `--text-body` tiene mínimo de 16px. No asignes tamaño inferior a 16px al root ni al body/base global.
 
 Roles específicos menores a 16px sí se permiten con intención semántica/visual (eyebrow, caption, metadata, helper/legal text, badge, anotación técnica o label compacto justificado). No uses texto menor como body general, para hacer caber layout ni porque la fuente se perciba grande. La familia, sector, framework y estilo no alteran el estándar root/body.
 
@@ -101,16 +101,16 @@ Conserva control semántico, teclado, foco, estado ARIA cuando corresponda, comp
 
 El Kit entero y sus specimens reflow correctamente, sin overflow material ni versión desktop meramente recortada. Los clamps permiten observar fluidez entre viewports; no añadas media queries donde fluidez/layout ya resuelvan. Usa `.cn-pilot/config/responsive.json` en Greenfield con mecanismo soportado; Existing conserva configuración/convención vigente. En Approved/Strict, la referencia manda dentro del scope; cualquier excepción técnica queda visible y breve.
 
-## Pre-approval check obligatorio y local
+## Comprobaciones útiles del Kit
 
-Antes de Human Visual Approval, inspecciona las fuentes reales del Kit. Haz un único pase compacto y corrige en el mismo batch los incumplimientos; no traslades defectos básicos a una fase posterior de QA.
+Comprueba los aspectos afectados del Kit y corrige los problemas detectados.
 
-1. **Root:** existe `html { font-size: 100%; }`; no hay override que cambie la equivalencia `1rem = 16px`.
+1. **Root:** existe `html { font-size: 100%; }`; no hay override que reduzca la base de fuente del usuario.
 2. **Body:** body/base usa token real con mínimo de 16px; sub-16px solo en roles explícitos.
 3. **Typography tokens:** los roles que deben escalar con viewport/layout muestran fluidez real; valores fijos tienen intención contextual. Si usan `clamp()`, min/max px, MIN < MAX.
 4. **Spacing tokens:** scale/section/gutters y macro spacing son fluidos cuando la composición lo pide; tokens internos pueden ser fijos si la intención es constante. Si usan `clamp()`, min/max px, MIN < MAX.
 5. **Labels:** cada token mostrado coincide exactamente con identifier/value declarado.
-6. **Accordion:** apertura y cierre transicionan suavemente alrededor de 280–400ms/equivalente; sin bounce/overshoot; reduced-motion conserva estado/contenido.
+6. **Accordion:** apertura y cierre transicionan suavemente con duración apropiada al uso; sin bounce/overshoot; reduced-motion conserva estado/contenido.
 7. **Focus:** campo/control tiene indicador perceptible y contraste suficiente sin layout shift; outline, border, ring o shadow se eligen por el sistema. No se elimina el indicador nativo sin reemplazo equivalente; forced-colors, error/success/disabled mantienen estados distinguibles.
 8. **Font:** las fuentes/weights del specimen están realmente cargados con fallback deliberado.
 9. **Responsive:** Kit/specimens reflow y no tienen overflow material en viewports representativos.

@@ -28,7 +28,7 @@ Selecciona únicamente los agentes y skills necesarios para lo descubierto y el 
 
 - Cambios de contenido, navegación o URLs: `cnp-web-strategy` si hay estrategia abierta,  `cnp-content-page` cuando haga falta copy y `cnp-technical-seo`/la implementación cuando cambie rastreo o indexación.
 - Síntoma de rendimiento medible o solicitud de optimización: `cnp-performance-review`; no hagas una auditoría profunda por simple presencia de plugins.
-- Autenticación, endpoint custom, datos sensibles, uploads, pagos u otra superficie relevante: `cnp-security-review` según; un rediseño puramente visual no la activa por defecto.
+- Autenticación, endpoint custom, datos sensibles, uploads, pagos u otra superficie relevante: `cnp-security-review` según el riesgo; un rediseño puramente visual no la activa por defecto.
 - Implementación WordPress realmente afectada: `cnp-wordpress` y solo la skill de stack confirmada (`cnp-bricks`, `cnp-elementor`, `cnp-woocommerce` u otra disponible). Un sitio existente no se presume WordPress.
 - Problema de comportamiento en browser/runtime: `cnp-webapp-testing`. Desajuste con una referencia visual **aprobada**: `cnp-visual-parity-review`; ninguna sustituye a la otra ni al QA visual humano.
 

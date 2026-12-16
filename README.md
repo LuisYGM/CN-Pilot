@@ -1,13 +1,21 @@
-# CN Pilot
+# CN Pilot 4.0
 
-CN Pilot es un entorno local de trabajo para Codex. Abre esta carpeta como proyecto en la aplicación de escritorio o en Visual Studio Code con la extensión de Codex. Describe qué quieres conseguir y añade tus referencias en `recursos/` cuando las tengas.
+Arnés local de trabajo para Codex: instrucciones, memoria del proyecto y skills profesionales que se cargan según la tarea. No requiere instalación, configuración de agentes ni actualización automática.
 
-> En móvil, el catálogo desborda el ancho disponible. Corrige el problema sin cambiar su composición en escritorio.
+## Empezar
 
-Codex toma las instrucciones del proyecto de `AGENTS.md` y puede cargar skills de `.agents/skills/` según la tarea. Descarga la versión que quieras usar al iniciar un nuevo proyecto. No se actualizan automáticamente los proyectos existentes.
+Descarga o clona el repositorio y abre su carpeta raíz en Codex Desktop o en VS Code con la extensión de Codex. Describe el resultado que quieres y añade referencias en recursos/ si las tienes. No es necesario invocar un comando ni completar formularios antes de trabajar.
 
-- [Empezar](.cn-pilot/documentacion/EMPIEZA-AQUI.md)
-- [Skills y capacidades](.cn-pilot/documentacion/SKILLS-Y-CAPACIDADES.md)
-- [Seguridad](.cn-pilot/documentacion/SEGURIDAD.md)
-- [Verificar el Core y ejecutar evaluaciones](.cn-pilot/qa/evals/README.md)
-- [Licencia](LICENSE)
+- [AGENTS.md](AGENTS.md): instrucciones generales.
+- [.agents/skills/](.agents/skills/): procedimientos de desarrollo, diseño, contenido, WordPress, datos, seguridad y operación.
+- [.cn-pilot/NUCLEO.md](.cn-pilot/NUCLEO.md): organización y continuidad.
+- PROYECTO.md, REQUISITOS.md, DECISIONES.md y ESTADO.md: contexto flexible para continuar entre sesiones.
+- recursos/, producto/ y artefactos/: originales, fuentes y entregables respectivamente; crea las últimas dos solo cuando correspondan.
+
+Para proyectos existentes respeta sus rutas activas. Para uno nuevo utiliza una copia limpia; si quieres incorporar mejoras a un proyecto existente, copia solo las instrucciones o skills pertinentes sin sobrescribir su contexto ni sus fuentes.
+
+Las herramientas, configuración de acceso y permisos pertenecen al entorno de Codex. No guardes credenciales en el repositorio. Las instrucciones no son una barrera de seguridad.
+
+## Mantenimiento de CN Pilot
+
+La [verificación del Core](.cn-pilot/qa/README.md) es para mantener este repositorio, no un requisito para ejecutar tareas de un proyecto. [Licencia](LICENSE).

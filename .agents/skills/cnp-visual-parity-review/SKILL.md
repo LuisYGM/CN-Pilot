@@ -1,15 +1,15 @@
 ---
 name: cnp-visual-parity-review
-description: Comparar implementación con referencia aprobada, priorizando inspección directa de HTML/DOM/CSS o evidencia visual según su formato, y preparar un pase acotado de correcciones. Úsala solo con referencia designada como source of truth; no para cualquier tarea frontend ni como sustituto de Human Visual QA.
+description: Comparar implementación con referencia aprobada, priorizando inspección directa de HTML/DOM/CSS o evidencia visual según su formato, y preparar un pase acotado de correcciones. Úsala solo con referencia designada como source of truth; no para cualquier tarea frontend .
 ---
 
 # visual-parity-review
 
 ## Trigger y responsabilidad
 
-Activa esta skill solo si existe una referencia `APPROVED VISUAL REFERENCE` o `STRICT IMPLEMENTATION REFERENCE` dentro del scope de comparación: HTML/CSS/JS, screenshot, Figma, prototype u otra fuente designada. Lee su entrada de `recursos/referencias/REFERENCIAS.md` para conservar authority/fidelity/scope/preserve/may-adapt. `INSPIRATION` no activa parity ni pixel comparison; una referencia `DIRECTIONAL` se evalúa por principios desde Creative Direction, no como source of truth. Su responsabilidad es `approved/strict reference → implementation → inspect/evidence → compare within scope → findings → grouped fix → confirmation → Human Visual QA`.
+Activa esta skill solo si existe una referencia `APPROVED VISUAL REFERENCE` o `STRICT IMPLEMENTATION REFERENCE` dentro del scope de comparación: HTML/CSS/JS, screenshot, Figma, prototype u otra fuente designada. Consulta la referencia y, si existe, su registro en `recursos/referencias/REFERENCIAS.md` para conservar alcance y fidelidad. `INSPIRATION` no activa parity ni pixel comparison; una referencia `DIRECTIONAL` se evalúa por principios desde Creative Direction, no como source of truth. Compara la implementación con la fuente y corrige las diferencias dentro del alcance.
 
-No evalúa principalmente si una aplicación funciona en runtime; para eso usa `cnp-webapp-testing` cuando aporte valor. No sustituye Structural QA, Accessibility QA ni la revisión visual humana.
+No evalúa principalmente si una aplicación funciona en runtime; para eso usa `cnp-webapp-testing` cuando aporte valor. Incluye accesibilidad o evidencia adicional cuando afecten el resultado.
 
 En APPROVED IMPLEMENTATION compara el primer candidato completo con la fuente aprobada en una ronda cohesionada, con los viewports/estados y evidencia necesaria; no reabre Creative Direction. La relectura estructural de cada safe write no exige otro pase visual completo. Agrupa findings y confirma áreas corregidas/regresiones pertinentes; amplía la ronda si cambió algo material o el riesgo lo exige, no por cada microajuste.
 
@@ -29,11 +29,11 @@ En APPROVED IMPLEMENTATION compara el primer candidato completo con la fuente ap
    - botones, métricas/números, alineaciones y jerarquía;
    - responsive: orden, colapso, legibilidad, relaciones y comportamiento.
 5. Agrupa hallazgos relacionados y clasifica cada diferencia como `equivalent`, `minor difference` o `visible difference remaining`. No produzcas scores numéricos artificiales.
-6. Ejecuta una única pasada agrupada de correcciones sobre diferencias concretas y una única pasada de confirmación. No reconstruyas automáticamente toda la página ni inicies loops indefinidos.
-7. Si solo quedan microajustes de bajo retorno, repórtalos separadamente, distingue cualquier diferencia importante y detente para Human Visual QA. No declares paridad visual final sin la revisión humana correspondiente.
+6. Agrupa correcciones sobre diferencias concretas y confirma las áreas afectadas. No reconstruyas automáticamente toda la página ni inicies loops indefinidos.
+7. Si solo quedan microajustes de bajo retorno, repórtalos separadamente, distingue cualquier diferencia importante y comunica el alcance de la evidencia; solicita revisión humana si la decisión visual está reservada a la persona.
 
 ## Evidencia y límites
 
 Registra referencia, viewports/estados, método/evidencia (y capturas solo si se usaron), diferencias relevantes, correcciones aplicadas y pendientes. `equivalent` describe la comparación realizada, no una garantía de pixel-perfect. No afirmes browser QA si solo hubo inspección de árbol, CSS o fragmento de contenido.
 
-Respeta contenido aprobado, design system, scope, layout-intent, y. No uses esta skill para introducir CSS global, modificar recursos globales, reescribir copy o implementar funcionalidad productiva durante un prototipo.
+Respeta contenido aprobado, design system, scope, intención de composición y alcance. No uses esta skill para introducir CSS global, modificar recursos globales, reescribir copy o implementar funcionalidad productiva durante un prototipo.

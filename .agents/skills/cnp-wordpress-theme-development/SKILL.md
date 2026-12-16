@@ -74,7 +74,7 @@ El theme presenta/estructura contenido. Usa la regla: si la funcionalidad debe s
 
 Editabilidad es proporcional: menus/Media Library/featured images cuando el cliente debe gestionarlos; contenido estático puede quedar en código si así se aprobó y protege el diseño. No hagas todo dinámico ni dupliques fields; no hardcodees datos de negocio que cambian ni inventes fallbacks. Opciones globales, logo, idioma, Customizer, patterns, Site Editor y field frameworks solo si cubren una necesidad confirmada. No instales ACF ni otro plugin por defecto. El editor debe reflejar el sistema y exponer solo la libertad que el proyecto necesita.
 
-## Assets, theme.json y Frontend 2.6.1
+## Assets, theme.json y frontend
 
 CSS/JS normales se registran/cargan desde `wp_enqueue_scripts` con `wp_enqueue_style()`/`wp_enqueue_script()` o API vigente apropiada, no `<link>`/`<script>` pegados en templates como estrategia normal. Usa helpers nativos para URL/path de theme/plugins/media; no hardcodees `/wp-content/themes/<slug>/...` ni dominio. Distingue template vs stylesheet directory y child theme. Carga assets globales cuando son globales y assets de página condicionalmente solo si simplifica/ahorra carga de modo material. Versionado usa theme version, `filemtime` o build manifest según workflow; no desactives cache para resolverlo. Inline pequeño/critical puede tener motivo; evita bloques grandes de CSS/JS inline y globals JS innecesarios.
 
