@@ -1,21 +1,9 @@
 # Estado actual
 
-> Punto de continuidad vigente, con bloqueos reales y siguiente paso cuando haga falta.
+> Guarda el punto de continuidad útil para retomar el trabajo en otra sesión.
 
-## Situación
-Contexto del proyecto aún sin inicializar.
+- Situación: proyecto sin iniciar.
+- Trabajo pendiente: ninguno definido.
+- Siguiente paso: describir el primer resultado esperado.
 
-## Trabajando en
-Ninguna tarea activa.
-
-## Resuelto
-- Sin hitos del proyecto registrados.
-
-## Pendiente relevante
-- Definir el objetivo al iniciar el trabajo.
-
-## Bloqueos
-Ninguno.
-
-## Siguiente paso recomendado
-Describe el primer resultado cuando estés listo.
+Actualiza solo el estado vigente, los bloqueos reales y la siguiente acción. No dupliques decisiones, requisitos ni un historial de tareas.

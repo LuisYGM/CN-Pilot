@@ -1,28 +1,11 @@
 # Decisiones
 
-> Decisiones y aprobaciones duraderas, con su alcance.
+> Conserva las decisiones y aprobaciones duraderas del proyecto, no cada acción o cambio.
 
-Las recomendaciones provisionales permanecen en la documentación de arquitectura hasta resolver las incógnitas bloqueantes.
+Registra únicamente cuando haya una decisión efectiva:
 
-## Plantilla
+- Decisión y alcance.
+- Razón o fuente de verdad.
+- Condiciones relevantes para reconsiderarla, si existen.
 
-### D-001 — Título
-
-**Estado:** Accepted
-
-**Decisión:**
-Describe la decisión.
-
-**Razón:**
-Por qué se tomó.
-
-**Alternativas consideradas:**
-Opciones razonables y tradeoffs relevantes.
-
-**Reconsiderar solo si:**
-- cambia el alcance;
-- aparece una limitación demostrada;
-- el usuario lo solicita;
-- cambian dependencias críticas.
-
-No registrar aquí recomendaciones `PROVISIONAL` ni convertir este archivo en un changelog.
+Distingue una propuesta de una decisión aprobada. No conviertas este documento en un changelog.

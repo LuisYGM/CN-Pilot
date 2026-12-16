@@ -1,27 +1,17 @@
 # Requisitos
 
-> Necesidades, restricciones y criterios de aceptación que conviene conservar.
+> Registra el alcance y los criterios de aceptación vigentes que deban sobrevivir a la conversación. Añade solo lo aplicable.
 
-Separa requisitos comunes de diferencias por entregable únicamente cuando existan. Referencia el nombre/registro de `PROYECTO.md`; especifica formato final/editable, calidad verificable, dependencias y acceptance pertinentes, sin imponer criterios web a otros medios. Una spec aparte solo si la complejidad lo necesita; no copies el contexto compartido. Los campos web siguientes pueden ser N/A.
+## Resultados y comportamiento esperado
 
-## Requisitos funcionales
 - Pending.
 
-## Requisitos no funcionales
-- Rendimiento: Pending.
-- Seguridad: Pending.
-- Accesibilidad: Pending.
-- SEO: Pending.
-- Compatibilidad con navegadores y dispositivos: Pending.
+## Restricciones y criterios de aceptación
 
-## Restricciones
 - Pending.
 
-## Criterios de aceptación
+## Fuera de alcance o dependencias materiales
+
 - Pending.
 
-## Dependencias
-- Pending.
-
-## Fuera de alcance
-- Pending.
+Distingue entregables solo cuando lo necesiten. No dupliques el contexto de `PROYECTO.md` ni las aprobaciones de `DECISIONES.md`.

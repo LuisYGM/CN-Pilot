@@ -11,7 +11,7 @@ Structural / Visual / Implementation reference
 - Tokens, global styles y components compartidos:
 - Variants/additions de esta página:
 - Estado de approval del sistema / página:
-## Referencias aplicadas (IDs del registry BF-048)
+## Referencias aplicadas (referencias pertinentes)
 - Reference ID/source y type:
 - Authority/fidelity/scope:
 - Preserve/may-adapt y principios aplicados:
@@ -21,7 +21,7 @@ Structural / Visual / Implementation reference
 ## Tableta
 ## Móvil
 ## Interacciones
-## Motion e interacción material (BF-049, si aplica)
+## Motion e interacción material (si aplica)
 - Intent, trigger/lifecycle, character/timing y estados/secuencias aprobados:
 - Reference ID/authority/fidelity/scope de motion, si aplica:
 - Comportamiento responsive y simplificaciones propuestas:

@@ -21,7 +21,7 @@ Referencia: `ARTEFACTOS.md`
 ## Entornos
 ## Arquitectura
 ## Dependencias
-## Motion e interacción material (BF-049, si aplica)
+## Motion e interacción material (si aplica)
 - Intent, states/sequences aprobados y referencias/fidelity:
 - Responsive y reduced-motion:
 - Capability Product elegida/justificada y razón; integración/lifecycle/cleanup:
