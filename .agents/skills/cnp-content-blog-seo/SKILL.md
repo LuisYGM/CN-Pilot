@@ -18,6 +18,8 @@ description: Investigar, estructurar, redactar y optimizar artículos de blog co
 
 En artículos, asigna Featured Image, excerpt, categoría y metadata SEO a sus campos disponibles, no al body como parche de presentación. Una imagen inline debe aportar valor editorial independiente. Si el template no muestra un dato persistido, comprueba la fuente, la persistencia y el render antes de editar; no compenses ese fallo reescribiendo el artículo.
 
+Cuando entregues metadata SEO, usa el orden Título, Descripción, Slug, Keyword principal.
+
 ## Checks antes del cierre
 
 Usa intención y topic ownership aprobados cuando existan; consulta CONTENT-PLAN/URL/keyword map pertinentes sin generar una segunda estrategia. Con SERP research disponible, registra fuente/contexto y usa formatos/preguntas observados para aportar diferenciación, no para copiar. Sin research, marca inferencias y no promete demanda.

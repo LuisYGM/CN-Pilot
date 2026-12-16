@@ -50,7 +50,7 @@ Una señal plausible de compromiso prioriza containment + evidence, luego `cnp-s
 - Protege datos creados tras deploy. Revertir código no equivale a restaurar DB: no reviertas DB completa para corregir frontend si borraría pedidos/registros nuevos. Para schema/transformación persistente usa `cnp-database-migrations`.
 - Cache no es diagnóstico universal. Identifica la capa (browser/application/object/server/CDN), invalida solo lo necesario y comprueba respuesta efectivamente servida; nunca flush global a ciegas.
 - Config drift puede ser manual, generado, ambiental o peligroso; determina owner antes de alinear producción con repo. No sobrescribas estado vivo para igualarlo a Git por defecto.
-- Health/availability usa señales existentes y discrimina DNS, TLS, red, server, aplicación, DB, dependencia, CDN/rate limit con evidencia. `.cn-pilot/qa/core-check.mjs` prueba Core, no salud de una aplicación.
+- Health/availability usa señales existentes y discrimina DNS, TLS, red, server, aplicación, DB, dependencia, CDN/rate limit con evidencia.
 - Monitoring SaaS, plugins, scanners, backup tooling e infraestructura no se instalan por esta skill. Usa señales existentes; recurrente → `cnp-automation-integrations` solo ante automatización realmente solicitada/necesaria.
 
 ## Verificación, observación y cierre

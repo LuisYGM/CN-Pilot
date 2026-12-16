@@ -10,7 +10,7 @@ En WordPress nuevo que controla su código fuente, usa la estructura nativa bajo
 
 ## Contexto y continuidad
 
-Consulta lo pertinente al comenzar o retomar: PROYECTO.md (objetivo, fuentes y entorno), REQUISITOS.md (alcance y criterios), DECISIONES.md (acuerdos duraderos), ESTADO.md (situación, dificultad pendiente y siguiente acción) y ARTEFACTOS.md (índice de entregables útiles). Mantén estos documentos solo cuando la información tenga valor en futuras sesiones. Las plantillas son opcionales. No dupliques historias, chats, planes ni registros.
+Consulta lo pertinente al comenzar o retomar: PROYECTO.md (objetivo, fuentes y entorno), REQUISITOS.md (alcance y criterios), DECISIONES.md (acuerdos duraderos), ESTADO.md (situación, dificultad pendiente y siguiente acción) y ARTEFACTOS.md (índice de entregables útiles). Mantén estos documentos solo cuando la información tenga valor en futuras sesiones. Las plantillas especializadas de .cn-pilot/plantillas/ son opcionales; para documentos simples usa el contexto existente o una estructura adaptada a la tarea. Para decisiones de arquitectura que necesiten detalle, registra contexto, alternativas, razón y consecuencias sin duplicar DECISIONES.md. No dupliques historias, chats, planes ni registros.
 
 Para retomar una tarea, contrasta ESTADO.md con los archivos, Git y la evidencia vigente. Si hay trabajo ajeno o incierto, consérvalo y evita mezclarlo. Antes de interrumpir un trabajo complejo deja la próxima acción y lo que falte verificar en ESTADO.md. No existe checkpoint técnico obligatorio.
 
