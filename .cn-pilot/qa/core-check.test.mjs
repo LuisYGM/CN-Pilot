@@ -4,57 +4,56 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { runCoreChecks } from "./core-check.mjs";
-import { NATIVE_QA_CHECK_IDS, verifyManifestFiles, verifyTrackedManifest } from "../update/updater.mjs";
 
 const root = new URL("../../", import.meta.url);
-const manifestPath = ".cn-pilot/update/manifest.json";
-const manifest = JSON.parse(fs.readFileSync(new URL(manifestPath, root), "utf8"));
+const files = ["AGENTS.md", ".cn-pilot-version", ".gitignore", ".cn-pilot/NUCLEO.md",
+  ".cn-pilot/config", ".cn-pilot/documentacion", ".agents/skills"];
 
 function fixture(t) {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "cnp-native-qa-"));
   t.after(() => fs.rmSync(workspace, { recursive: true, force: true }));
-  for (const relative of [...manifest.managedFiles.map(({ path: item }) => item), manifestPath, ".gitignore"]) {
+  for (const relative of files) {
     const dest = path.join(workspace, relative);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(new URL(relative, root), dest);
+    fs.cpSync(new URL(relative, root), dest, { recursive: true });
   }
   return workspace;
 }
 
-test("distribución canónica: QA, inventario y hashes", () => {
+test("distribución canónica: Core y skills nativas", () => {
   const report = runCoreChecks();
   assert.equal(report.status, "PASS");
-  assert.equal(report.version, "4.0.0");
-  assert.deepEqual(report.checks.map(({ id }) => id), NATIVE_QA_CHECK_IDS);
-  assert.deepEqual(manifest.updaterRuntimes, ["codex"]);
-  assert.equal(verifyManifestFiles(process.cwd()).verified, manifest.managedFiles.length);
-  assert.equal(verifyTrackedManifest(process.cwd()).trackedFiles, manifest.managedFiles.length);
+  assert.equal(report.version, fs.readFileSync(new URL(".cn-pilot-version", root), "utf8").trim());
+  assert.ok(report.checks.find(({ id }) => id === "skills.native").details.count > 0);
 });
 
-test("el QA permite contexto, configuraciones y skills propias en un proyecto derivado", (t) => {
-  const root = fixture(t);
-  fs.writeFileSync(path.join(root, "PROYECTO.md"), "Proyecto histórico con datos de la instalación anterior.\n");
-  fs.mkdirSync(path.join(root, ".agents/skills/personal"));
-  fs.writeFileSync(path.join(root, ".agents/skills/personal/SKILL.md"), "# Personal\n");
-  assert.deepEqual(runCoreChecks(root).findings, [{
-    id: "core.optionalScaffold", status: "WARN", path: "recursos/README.md",
-    note: "Expected input scaffold; not required to run Core", code: "ENOENT",
+test("el QA permite contexto, configuración y skills propias", (t) => {
+  const workspace = fixture(t);
+  fs.writeFileSync(path.join(workspace, "PROYECTO.md"), "Contexto del usuario.\n");
+  fs.mkdirSync(path.join(workspace, ".agents/skills/personal"));
+  fs.writeFileSync(path.join(workspace, ".agents/skills/personal/SKILL.md"), "# Personal\n");
+  assert.deepEqual(runCoreChecks(workspace).findings, [{
+    id: "core.optionalScaffold", status: "WARN", path: "recursos/README.md", code: "ENOENT",
   }]);
 });
 
-test("el QA bloquea skills inválidas y rutas de runtime sin protección", (t) => {
-  const root = fixture(t);
-  fs.writeFileSync(path.join(root, ".agents/skills/cnp-diseno/SKILL.md"), "---\nname: another\ndescription: Prueba\n---\nUsa .kilo/skills.\n");
-  fs.writeFileSync(path.join(root, ".gitignore"), "otro\n");
-  const report = runCoreChecks(root);
+test("el QA detecta una skill inválida y runtime sin protección", (t) => {
+  const workspace = fixture(t);
+  fs.writeFileSync(path.join(workspace, ".agents/skills/cnp-diseno/SKILL.md"), "---\nname: another\ndescription: Prueba\n---\nUsa .kilo/skills.\n");
+  fs.writeFileSync(path.join(workspace, ".gitignore"), "otro\n");
+  const report = runCoreChecks(workspace);
   assert.equal(report.status, "FAIL");
   for (const id of ["skills.native", "runtime.gitignore"]) {
     assert.ok(report.findings.some((finding) => finding.id === id && finding.status === "FAIL"));
   }
 });
 
-test("el QA detecta un archivo gestionado ausente", (t) => {
-  const root = fixture(t);
-  fs.unlinkSync(path.join(root, ".cn-pilot/config/responsive.json"));
-  assert.ok(runCoreChecks(root).findings.some(({ id, status }) => id === "security.managedPaths" && status === "FAIL"));
+test("el QA detecta archivos esenciales ausentes", (t) => {
+  const workspace = fixture(t);
+  fs.unlinkSync(path.join(workspace, ".cn-pilot/config/responsive.json"));
+  fs.unlinkSync(path.join(workspace, ".agents/skills/cnp-diseno/SKILL.md"));
+  const report = runCoreChecks(workspace);
+  for (const id of ["core.paths", "skills.native"]) {
+    assert.ok(report.findings.some((finding) => finding.id === id && finding.status === "FAIL"));
+  }
 });

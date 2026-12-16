@@ -3,8 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { prepareMultidisciplinary, suite } from "../agent-evals/prepare-multidisciplinary.mjs";
-import { validateWorkspaceTarget } from "../agent-evals/prepare.mjs";
+import { prepareMultidisciplinary, suite } from "./evals/prepare-multidisciplinary.mjs";
+import { validateWorkspaceTarget } from "./evals/prepare.mjs";
 
 test("los escenarios multidisciplinarios conservan el contexto y preparan skills nativas", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "cnp-multi-"));

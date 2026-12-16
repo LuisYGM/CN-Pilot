@@ -1,8 +1,8 @@
 ---
 name: cnp-diagnostico
-description: Diagnostica localmente la integridad estructural del Core de CN Pilot sin modificarlo.
+description: Comprueba las instrucciones, archivos esenciales, skills nativas y protección del runtime de CN Pilot cuando haya una incidencia del Core.
 ---
 
-# diagnostico
+# Diagnóstico
 
-Ejecuta node .cn-pilot/qa/core-check.mjs desde la raíz. Para verificar íntegramente una distribución canónica usa también node .cn-pilot/update/updater.mjs verify-manifest. Informa de los checks fallidos y su causa. Repara únicamente si se solicita.
+Ejecuta `node .cn-pilot/qa/core-check.mjs` desde la raíz si el verificador está presente. Informa de los checks fallidos y su causa. Repara únicamente si se solicita. No confundir el diagnóstico del Core con validar el producto del proyecto.

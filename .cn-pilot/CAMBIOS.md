@@ -3,7 +3,7 @@
 ## 4.0.0
 
 - CN Pilot usa instrucciones y skills nativas de Codex.
-- Se retiran los perfiles, agentes administrados y adaptadores anteriores. El updater conserva los datos del proyecto y protege las personalizaciones locales.
+- Se retiran los perfiles, agentes administrados y adaptadores anteriores. Se retira el actualizador y su manifiesto: usa una copia nueva para proyectos nuevos y conserva los datos de proyectos existentes. Las comprobaciones del Core y la evaluación de Codex se concentran en qa/.
 
 ## [3.2.3] - 2026-11-17
 

@@ -1,18 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { verifyManifestMetadata } from "../update/updater.mjs";
 
-const SCRIPT = fileURLToPath(import.meta.url);
-const ROOT = path.resolve(path.dirname(SCRIPT), "../..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const REQUIRED = [
-  "AGENTS.md", ".cn-pilot/NUCLEO.md", ".cn-pilot/MANIFIESTO.md",
-  ".cn-pilot/update/updater.mjs", ".cn-pilot/update/manifest.json",
-  ".cn-pilot/documentacion/EMPIEZA-AQUI.md",
+  "AGENTS.md", ".cn-pilot/NUCLEO.md", ".cn-pilot/config/responsive.json",
+  ".cn-pilot/documentacion/EMPIEZA-AQUI.md", ".cn-pilot/documentacion/SKILLS-Y-CAPACIDADES.md",
+  ".cn-pilot/documentacion/SEGURIDAD.md",
 ];
 const OPTIONAL = "recursos/README.md";
 
-function inspect(root, relative) {
+function inspect(root, relative, directory = false) {
   let current = root;
   for (const component of relative.split("/")) {
     current = path.join(current, component);
@@ -20,7 +18,8 @@ function inspect(root, relative) {
     if (!stat) return { code: "ENOENT" };
     if (stat.isSymbolicLink()) return { code: "SYMLINK_PATH" };
   }
-  return fs.statSync(current).isFile() ? { file: current } : { code: "NON_REGULAR_FILE" };
+  const stat = fs.statSync(current);
+  return (directory ? stat.isDirectory() : stat.isFile()) ? { file: current } : { code: "UNEXPECTED_TYPE" };
 }
 
 function read(root, relative) {
@@ -28,24 +27,41 @@ function read(root, relative) {
   return result.file ? fs.readFileSync(result.file, "utf8") : "";
 }
 
-function validateSkills(root, manifest) {
-  const paths = manifest.managedFiles.map(({ path: item }) => item).filter((item) => item.startsWith(".agents/skills/"));
-  const folders = new Set(paths.map((item) => item.split("/")[2]));
+function validateSkills(root) {
+  const base = ".agents/skills";
+  const found = inspect(root, base, true);
   const problems = [];
-  if (!folders.size) problems.push("No hay skills gestionadas.");
-  for (const folder of folders) {
-    const relative = ".agents/skills/" + folder + "/SKILL.md";
+  if (!found.file) return { count: 0, problems: [base] };
+
+  // CN Pilot reserves cnp-*; user-defined skills outside this prefix remain independent.
+  const names = fs.readdirSync(found.file).filter((name) => name.startsWith("cnp-")).sort();
+  if (!names.length) problems.push("No hay skills nativas de CN Pilot.");
+  for (const name of names) {
+    const folder = base + "/" + name;
+    if (!inspect(root, folder, true).file) {
+      problems.push(folder);
+      continue;
+    }
+    const relative = folder + "/SKILL.md";
     const body = read(root, relative);
     const header = body.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]+)$/);
-    const name = header?.[1].match(/^name: ([a-z0-9-]+)\s*$/m)?.[1];
+    const declared = header?.[1].match(/^name: ([a-z0-9-]+)\s*$/m)?.[1];
     const description = header?.[1].match(/^description: (.+)$/m)?.[1]?.trim();
-    if (!paths.includes(relative) || name !== folder || !description || !header[2].trim()) problems.push(relative);
+    if (declared !== name || !description || !header?.[2].trim()) problems.push(relative);
+
+    const walk = (subpath) => {
+      const dir = inspect(root, subpath, true);
+      if (!dir.file) { problems.push(subpath); return; }
+      for (const entry of fs.readdirSync(dir.file, { withFileTypes: true })) {
+        const item = subpath + "/" + entry.name;
+        if (entry.isDirectory()) walk(item);
+        else if (!inspect(root, item).file) problems.push(item);
+        else if (/\.md$/i.test(item) && /(?:\.kilo\/|\.cn-pilot\/adapters\/|^agent:)/m.test(read(root, item))) problems.push(item);
+      }
+    };
+    walk(folder);
   }
-  for (const relative of paths) {
-    if (!inspect(root, relative).file || (/\.md$/i.test(relative) &&
-      /(?:\.kilo\/|\.cn-pilot\/adapters\/|^agent:)/m.test(read(root, relative)))) problems.push(relative);
-  }
-  return { count: folders.size, problems };
+  return { count: names.length, problems: [...new Set(problems)] };
 }
 
 export function runCoreChecks(rootDir = ROOT) {
@@ -59,24 +75,13 @@ export function runCoreChecks(rootDir = ROOT) {
   add("core.version", /^\d+\.\d+\.\d+$/.test(version), { version });
   const missing = REQUIRED.filter((item) => !inspect(root, item).file);
   add("core.paths", missing.length === 0, { missing });
-
   const scaffold = inspect(root, OPTIONAL);
-  add("core.optionalScaffold", Boolean(scaffold.file), {
-    path: OPTIONAL, note: "Expected input scaffold; not required to run Core", code: scaffold.code,
-  }, scaffold.code === "ENOENT" ? "WARN" : "FAIL");
-
-  let verified;
-  let manifestError;
-  try { verified = verifyManifestMetadata(root); }
-  catch (error) { manifestError = error.code ?? "INVALID_MANIFEST"; }
-  const skills = verified ? validateSkills(root, verified.manifest) : { problems: ["Manifiesto no válido."] };
+  add("core.optionalScaffold", Boolean(scaffold.file), { path: OPTIONAL, code: scaffold.code },
+    scaffold.code === "ENOENT" ? "WARN" : "FAIL");
+  const skills = validateSkills(root);
   add("skills.native", skills.problems.length === 0, skills);
-  const unsafe = verified?.manifest.managedFiles.filter(({ path: item }) => !inspect(root, item).file)
-    .map(({ path: item }) => item) ?? [];
-  add("security.managedPaths", Boolean(verified) && unsafe.length === 0, { unsafe, code: manifestError });
   const ignored = read(root, ".gitignore").split(/\r?\n/).includes("/.cn-pilot/runtime/");
   add("runtime.gitignore", ignored, { path: ".gitignore" });
-  add("distribution.manifest", Boolean(verified), { count: verified?.hashesDeclared, code: manifestError });
 
   const findings = checks.filter((item) => item.status !== "PASS")
     .map(({ id, status, details }) => ({ id, status, ...details }));

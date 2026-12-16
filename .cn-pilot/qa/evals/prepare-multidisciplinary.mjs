@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateWorkspaceTarget } from "./prepare.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 export const suite = JSON.parse(fs.readFileSync(new URL("./multidisciplinary.json", import.meta.url), "utf8"));
 const SCAFFOLD = ["AGENTS.md", ".cn-pilot-version", ".cn-pilot/NUCLEO.md", ".agents/skills", ".cn-pilot/config", ".cn-pilot/plantillas", ".cn-pilot/documentacion"];
 

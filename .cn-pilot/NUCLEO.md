@@ -16,10 +16,10 @@ Confirma el estado actual antes de escribir en un documento compartido. Registra
 
 Usa `.cn-pilot/runtime/active-task.json` cuando una interrupción pueda dejar trabajo difícil de recuperar. La ruta local está ignorada por Git. Comprueba la ruta literal y evita leer o seguir enlaces simbólicos. Conserva checkpoints ajenos o de origen incierto. Un checkpoint es un dato que se contrasta con Git y el objetivo de la sesión.
 
-Para una tarea abierta guarda un JSON con `schemaVersion: 1`, `status` y los campos no vacíos `objective` y `nextAction`. Añade rama, evidencia vigente y archivos afectados solo si ayudan a retomar. Los estados de trabajo son `ACTIVE`, `INTERRUPTED`, `BLOCKED_HUMAN`, `BLOCKED_EXTERNAL` y `FAILED`. Un checkpoint pendiente o inválido bloquea el updater. Elimina únicamente el checkpoint propio al reconciliar el resultado, las pruebas y los cambios de Git.
+Para una tarea abierta guarda un JSON con `schemaVersion: 1`, `status` y los campos no vacíos `objective` y `nextAction`. Añade rama, evidencia vigente y archivos afectados solo si ayudan a retomar. Los estados de trabajo son `ACTIVE`, `INTERRUPTED`, `BLOCKED_HUMAN`, `BLOCKED_EXTERNAL` y `FAILED`. Elimina únicamente el checkpoint propio al reconciliar el resultado, las pruebas y los cambios de Git.
 
 ## Verificación y entrega
 
 Prueba el flujo solicitado desde su punto de entrada normal. Reproduce el fallo y comprueba la regresión cuando sea un bug. Para UI, revisa los estados y rangos afectados. Para datos, pagos, permisos, producción y migraciones, verifica precondiciones, efectos y recuperación. Reutiliza evidencia que siga vigente y distingue comprobación local de validación real del destino.
 
-Si usas Git, confirma rama y estado antes de editar o publicar. Respeta el flujo acordado e incluye en cada commit local solo cambios verificados del encargo. Usa Conventional Commits con descripción en español. Consulta [la guía de actualización](documentacion/ACTUALIZACIONES.md) para cambios versionados del Core.
+Si usas Git, confirma rama y estado antes de editar o publicar. Respeta el flujo acordado e incluye en cada commit local solo cambios verificados del encargo. Usa Conventional Commits con descripción en español.

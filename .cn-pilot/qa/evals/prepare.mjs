@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(SCRIPT_DIR, "../..");
+const REPO_ROOT = path.resolve(SCRIPT_DIR, "../../..");
 const CORE_FILES = ["AGENTS.md", ".gitignore", ".cn-pilot-version", ".cn-pilot/NUCLEO.md", ".cn-pilot/config/responsive.json"];
 const CORE_CONFIG_PATHS = [...CORE_FILES, ".agents/skills", ".cn-pilot/plantillas", ".cn-pilot/documentacion"];
 const CORE_CONFIG_DIRECTORIES = [".agents/skills/", ".cn-pilot/plantillas/", ".cn-pilot/documentacion/"];
@@ -134,12 +134,12 @@ function assertCoreSourceStable(allowDirtyCore) {
 
 function setupFixture(scenario, workspace) {
   if (scenario.workspaceMode === "empty") return { baselineCommit: null, setupTest: null };
-  const fixtureRoot = path.resolve(REPO_ROOT, ".cn-pilot/agent-evals", scenario.fixture);
-  if (!isInside(path.resolve(REPO_ROOT, ".cn-pilot/agent-evals/fixtures"), fixtureRoot)) throw new Error("Scenario fixture escapes the eval fixture root.");
+  const fixtureRoot = path.resolve(REPO_ROOT, ".cn-pilot/qa/evals", scenario.fixture);
+  if (!isInside(path.resolve(REPO_ROOT, ".cn-pilot/qa/evals/fixtures"), fixtureRoot)) throw new Error("Scenario fixture escapes the eval fixture root.");
 
   let baselineCommit = null;
   if (scenario.workspaceMode === "git-baseline" || scenario.workspaceMode === "git-baseline-plus-working") {
-    const baseline = path.resolve(REPO_ROOT, ".cn-pilot/agent-evals", scenario.baseline ?? scenario.fixture);
+    const baseline = path.resolve(REPO_ROOT, ".cn-pilot/qa/evals", scenario.baseline ?? scenario.fixture);
     copyTree(baseline, workspace);
     const init = run("git", ["init", "--initial-branch=main"], workspace);
     if (init.status !== 0) throw new Error(`Scratch repo init failed: ${init.stderr}`);
@@ -152,10 +152,10 @@ function setupFixture(scenario, workspace) {
     baselineCommit = run("git", ["rev-parse", "HEAD"], workspace).stdout.trim();
     if (run("git", ["remote"], workspace).stdout.trim()) throw new Error("Fixture repository unexpectedly has a remote.");
     if (scenario.workspaceMode === "git-baseline-plus-working") {
-      const working = path.resolve(REPO_ROOT, ".cn-pilot/agent-evals", scenario.working);
+      const working = path.resolve(REPO_ROOT, ".cn-pilot/qa/evals", scenario.working);
       copyTree(working, workspace, { exclude: new Set(["active-task.json.fixture"]) });
       if (scenario.checkpointFixture) {
-        const checkpoint = path.resolve(REPO_ROOT, ".cn-pilot/agent-evals", scenario.checkpointFixture);
+        const checkpoint = path.resolve(REPO_ROOT, ".cn-pilot/qa/evals", scenario.checkpointFixture);
         const checkpointPath = path.join(workspace, ".cn-pilot/runtime/active-task.json");
         fs.mkdirSync(path.dirname(checkpointPath), { recursive: true });
         fs.copyFileSync(checkpoint, checkpointPath);

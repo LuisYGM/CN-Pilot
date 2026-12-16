@@ -4,9 +4,10 @@ CN Pilot es un entorno local de trabajo para Codex. Abre esta carpeta como proye
 
 > En móvil, el catálogo desborda el ancho disponible. Corrige el problema sin cambiar su composición en escritorio.
 
-Codex toma las instrucciones del proyecto de `AGENTS.md` y puede cargar skills de `.agents/skills/` según la tarea. El proyecto puede ser una aplicación, un sitio, documentación u otro entregable.
+Codex toma las instrucciones del proyecto de `AGENTS.md` y puede cargar skills de `.agents/skills/` según la tarea. Descarga la versión que quieras usar al iniciar un nuevo proyecto. No se actualizan automáticamente los proyectos existentes.
 
 - [Empezar](.cn-pilot/documentacion/EMPIEZA-AQUI.md)
-- [Actualizar una instalación](.cn-pilot/documentacion/ACTUALIZACIONES.md)
-- [Verificar el Core y ejecutar evaluaciones](.cn-pilot/agent-evals/README.md)
+- [Skills y capacidades](.cn-pilot/documentacion/SKILLS-Y-CAPACIDADES.md)
+- [Seguridad](.cn-pilot/documentacion/SEGURIDAD.md)
+- [Verificar el Core y ejecutar evaluaciones](.cn-pilot/qa/evals/README.md)
 - [Licencia](LICENSE)
