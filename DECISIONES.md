@@ -1,6 +1,6 @@
 # Decisiones
 
-> Fuente de decisiones de proyecto aprobadas/materiales que deban seguir vigentes. No registra cada decisión técnica reversible, tareas ni changelog. Jefe de proyecto persiste aquí los acuerdos que no deben reabrirse sin motivo.
+> Decisiones y aprobaciones duraderas, con su alcance.
 
 Las recomendaciones provisionales permanecen en la documentación de arquitectura hasta resolver las incógnitas bloqueantes.
 

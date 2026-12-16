@@ -3,6 +3,6 @@ name: cnp-diseno
 description: Define la dirección UX/UI y materializa el prototipo high-fidelity de páginas/interfaces web cuando corresponda, preservando la separación entre Design y Product.
 ---
 
-# CN Pilot: diseno
+# diseno
 
-Sigue `.cn-pilot/adapters/codex/RUNTIME.md` y carga el procedimiento canónico completo desde `.kilo/commands/diseno.md`, junto con los recursos enlazados que sean necesarios. Ejecuta el contrato canónico para la tarea actual; esta entrada no lo reemplaza.
+Identifica la fuente visual aprobada, alcance, audiencia y entregable. Usa las skills pertinentes de dirección de arte, composición, motion o sistema de diseño. Compón con contenido y medios reales cuando estén disponibles y valida fidelidad y responsive si el medio lo requiere.

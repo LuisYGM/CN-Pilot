@@ -17,10 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Run Core QA
         run: node .cn-pilot/qa/core-check.mjs
+      - name: Verify distribution inventory and hashes
+        run: node .cn-pilot/update/updater.mjs verify-manifest
       - name: Test Core and updater
         run: node --test .cn-pilot/qa/core-check.test.mjs .cn-pilot/update/updater.test.mjs .cn-pilot/qa/multidisciplinary.test.mjs

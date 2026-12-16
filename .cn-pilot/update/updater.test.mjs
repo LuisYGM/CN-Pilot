@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import {
   MANIFEST_PATH,
+  NATIVE_QA_CHECK_IDS,
   SOURCE_REPOSITORY,
   UPDATER_RUNTIMES,
   applyPlan,
@@ -34,14 +35,7 @@ import {
 } from "./updater.mjs";
 import { runCoreChecks } from "../qa/core-check.mjs";
 
-const TEST_KILO_VERSION = "7.8.8";
-
-function runCli(argv, options = {}) {
-  return runUpdaterCli(argv, {
-    ...options,
-    kiloVersionProbe: options.kiloVersionProbe ?? (() => TEST_KILO_VERSION),
-  });
-}
+const runCli = runUpdaterCli;
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "cn-update-test-"));
@@ -62,7 +56,7 @@ function manifest(version, entries, changes = {}) {
     sourceRepository: "https://github.com/LuisYGM/cn-pilot.git",
     stableBranch: "main",
     sourceCommit: null,
-    compatibility: { nodeMin: "20.0.0", kiloMin: "7.8.8" },
+    compatibility: compareVersions(version, "4.0.0") >= 0 ? { nodeMin: "20.0.0" } : { nodeMin: "20.0.0", kiloMin: "7.8.8" },
     updaterRuntimes: [...UPDATER_RUNTIMES],
     managedFiles: entries,
     addedFiles: [],
@@ -77,7 +71,8 @@ function postApplyQaReport(version, overrides = {}) {
   const ids = hasCodexAdapter && !POST_APPLY_QA_CHECK_IDS.includes("codex.adapter")
     ? [...POST_APPLY_QA_CHECK_IDS, "codex.adapter"]
     : POST_APPLY_QA_CHECK_IDS.filter((id) => hasCodexAdapter || id !== "codex.adapter");
-  const checks = ids.map((id) => {
+  const inventory = compareVersions(version, "4.0.0") >= 0 ? NATIVE_QA_CHECK_IDS : ids;
+  const checks = inventory.map((id) => {
     const override = overrides[id];
     return { id, status: override?.status ?? "PASS", details: override?.details ?? {} };
   });
@@ -744,9 +739,8 @@ test("F: upstream removal deletes only an unchanged baseline file", (t) => {
 });
 
 test("3.2.2 Revisor retirement stays compatible with the versioned 3.2.1 manifest", () => {
-  const root = process.cwd();
   const previous = JSON.parse(gunzipSync(fs.readFileSync(new URL("../../tests/fixtures/cn-pilot-3.2.1-manifest.json.gz", import.meta.url))).toString("utf8"));
-  const current = JSON.parse(fs.readFileSync(path.join(root, MANIFEST_PATH), "utf8"));
+  const current = JSON.parse(gunzipSync(fs.readFileSync(new URL("../../tests/fixtures/cn-pilot-3.2.3-manifest.json.gz", import.meta.url))).toString("utf8"));
   const retired = [
     ".agents/skills/cnp-revision/SKILL.md",
     ".cn-pilot/plantillas/informe-revision.md",
@@ -766,12 +760,7 @@ test("3.2.2 Revisor retirement stays compatible with the versioned 3.2.1 manifes
   }
   const inventoryRemoved = [...previousFiles.keys()].filter((item) => !currentFiles.has(item)).sort();
   assert.deepEqual(inventoryRemoved, retired);
-  const rebuilt = buildManifest(root, { previousManifest: previous });
-  assert.deepEqual(rebuilt.removedFiles, retired, "updater manifest generation retains the nine historical removals");
-  assert.deepEqual(rebuilt.managedFiles, current.managedFiles, "generated hashes and managed inventory match the published manifest");
-  assert.equal(verifyManifestFiles(root, current).verified, current.managedFiles.length);
-  assert.equal(verifyManifestMetadata(root, current).hashesDeclared, current.managedFiles.length);
-  assert.equal(verifyTrackedManifest(root, current).trackedFiles, current.managedFiles.length);
+
 });
 
 test("G: project-owned and mixed-ownership paths are rejected by manifest", () => {
@@ -1137,21 +1126,14 @@ test("L: legacy local customization is unclassified and requires human review", 
 test("post-apply acceptance requires the complete Core QA inventory and allows only its exact optional scaffold warning", () => {
   const coreQa = runCoreChecks();
   assert.equal(coreQa.status, "PASS");
-  assert.deepEqual(coreQa.checks.map(({ id }) => id), POST_APPLY_QA_CHECK_IDS, "the gate inventory stays in sync with every Core QA check");
+  assert.deepEqual(coreQa.checks.map(({ id }) => id), NATIVE_QA_CHECK_IDS, "the gate inventory stays in sync with every Core QA check");
   assert.equal(classifyPostApplyQa(coreQa, coreQa.version).summary, "PASS");
 
-  const legacyVersionQa = {
-    ...coreQa,
-    version: "3.1.2",
-    checks: coreQa.checks.filter(({ id }) => id !== "codex.adapter"),
-  };
-  assert.equal(classifyPostApplyQa(legacyVersionQa, "3.1.2").summary, "PASS", "legacy 3.1.2 inventory remains supported");
-  const nextVersionQa = { ...coreQa, version: "3.2.0" };
-  assert.equal(classifyPostApplyQa(nextVersionQa, "3.2.0").summary, "PASS", "the 3.1.2 bridge accepts the complete 3.2.0 QA inventory");
-  assert.equal(classifyPostApplyQa({ ...nextVersionQa, checks: legacyVersionQa.checks }, "3.2.0"), null, "the 3.1.2 bridge rejects a 3.2.0 report missing its new check");
-  const patchVersionQa = { ...coreQa, version: "3.2.1" };
-  assert.equal(classifyPostApplyQa(patchVersionQa, "3.2.1").summary, "PASS", "patch versions retain the 3.2.0 QA inventory");
-  assert.equal(classifyPostApplyQa({ ...patchVersionQa, checks: legacyVersionQa.checks }, "3.2.1"), null, "patch versions reject a report missing the Codex adapter check");
+  const legacyVersionQa = postApplyQaReport("3.1.2");
+  const nextVersionQa = postApplyQaReport("3.2.0");
+  assert.equal(classifyPostApplyQa(legacyVersionQa, "3.1.2").summary, "PASS");
+  assert.equal(classifyPostApplyQa(nextVersionQa, "3.2.0").summary, "PASS");
+  assert.equal(classifyPostApplyQa({ ...nextVersionQa, checks: legacyVersionQa.checks }, "3.2.0"), null);
 
   const optionalDetails = {
     path: "recursos/README.md",
@@ -1165,13 +1147,13 @@ test("post-apply acceptance requires the complete Core QA inventory and allows o
   assert.match(classifyPostApplyQa(optionalWarning, coreQa.version).summary, /^WARN \(accepted non-blocking optional scaffold: recursos\/README\.md/);
 
   const unknownWarning = postApplyQaReport(coreQa.version, {
-    "security.agentPermissions": { status: "WARN", details: { note: "security profile incomplete" } },
+    "security.managedPaths": { status: "WARN", details: { note: "security profile incomplete" } },
   });
   assert.equal(classifyPostApplyQa(unknownWarning, coreQa.version), null, "an unrelated WARN blocks post-apply");
 
   const optionalPlusBlocking = postApplyQaReport(coreQa.version, {
     "core.optionalScaffold": { status: "WARN", details: optionalDetails },
-    "security.agentPermissions": { status: "WARN", details: { note: "security profile incomplete" } },
+    "security.managedPaths": { status: "WARN", details: { note: "security profile incomplete" } },
   });
   assert.equal(classifyPostApplyQa(optionalPlusBlocking, coreQa.version), null, "an optional warning cannot mask another finding");
 
@@ -1181,7 +1163,7 @@ test("post-apply acceptance requires the complete Core QA inventory and allows o
   assert.equal(failure.status, "FAIL");
   assert.equal(classifyPostApplyQa(failure, coreQa.version), null, "FAIL remains a hard block");
 
-  for (const omittedId of ["security.agentPermissions", "agents.frontmatter", "core.legacyReferences", "manifest.inventory", "distribution.manifest"]) {
+  for (const omittedId of NATIVE_QA_CHECK_IDS) {
     const incomplete = { ...optionalWarning, checks: optionalWarning.checks.filter(({ id }) => id !== omittedId) };
     assert.equal(classifyPostApplyQa(incomplete, coreQa.version), null, `omitting ${omittedId} blocks acceptance`);
   }
@@ -1385,10 +1367,9 @@ test("3.1.1 → 3.1.2 update keeps project data and Kilo customizations intact",
   execFileSync("git", ["remote", "add", "origin", SOURCE_REPOSITORY], { cwd: source.root });
 
   let stderr = "";
-  const code = await runCli(["update", "--runtime", "kilo", "--target", target.root, "--source-dir", source.root], {
+  const code = await runCli(["update", "--runtime", "codex", "--target", target.root, "--source-dir", source.root], {
     stdout: { write: () => {} },
     stderr: { write: (value) => { stderr += value; } },
-    kiloVersionProbe: () => "7.8.8",
   });
   assert.equal(code, 0, stderr);
   assert.equal(fs.readFileSync(path.join(target.root, ".kilo/agents/jefe-proyecto.md"), "utf8"), "local Kilo customization\n");
@@ -1399,7 +1380,7 @@ test("3.1.1 → 3.1.2 update keeps project data and Kilo customizations intact",
   assert.equal(execFileSync("git", ["status", "--porcelain"], { cwd: target.root, encoding: "utf8" }), "");
 });
 
-test("3.1.2 → 3.2.0 routes Codex and Kilo updaters with runtime-specific checks", async (t) => {
+test("3.1.2 → 3.2.0 accepts the historical manifest under Codex", async (t) => {
   const target = fixture(t); const source = fixture(t);
   const oldQa = `process.stdout.write(JSON.stringify(${JSON.stringify(postApplyQaReport("3.1.2"))}));\n`;
   const newQa = `process.stdout.write(JSON.stringify(${JSON.stringify(postApplyQaReport("3.2.0"))}));\n`;
@@ -1429,34 +1410,19 @@ test("3.1.2 → 3.2.0 routes Codex and Kilo updaters with runtime-specific check
   initRepo(source.root, [...Object.keys(futureFiles), MANIFEST_PATH]);
   execFileSync("git", ["remote", "add", "origin", SOURCE_REPOSITORY], { cwd: source.root });
 
-  let kiloProbeCalls = 0; let stderr = "";
+  let stderr = "";
   const code = await runCli(["update", "--runtime", "codex", "--target", target.root, "--source-dir", source.root], {
     stdout: { write: () => {} },
     stderr: { write: (value) => { stderr += value; } },
-    kiloVersionProbe: () => { kiloProbeCalls += 1; throw new Error("Kilo must not be probed in Codex mode"); },
   });
   assert.equal(code, 0, stderr);
-  assert.equal(kiloProbeCalls, 0);
   assert.equal(fs.readFileSync(path.join(target.root, ".agents/skills/cnp-content-page/SKILL.md"), "utf8"), "Codex skill adapter\n");
   assert.equal(fs.readFileSync(path.join(target.root, ".codex/agents/desarrollador.toml"), "utf8"), "Codex agent adapter\n");
   assert.equal(fs.readFileSync(path.join(target.root, "PROYECTO.md"), "utf8"), "project context\n");
   assert.equal(fs.readFileSync(path.join(target.root, "producto/index.html"), "utf8"), "product data\n");
   assert.equal(execFileSync("git", ["log", "-1", "--pretty=%s"], { cwd: target.root, encoding: "utf8" }).trim(), "chore: actualizar CN Pilot a 3.2.0");
 
-  const kiloTarget = fixture(t);
-  for (const [relative, content] of Object.entries(currentFiles)) kiloTarget.put(kiloTarget.root, relative, content);
-  writeManifestFile(kiloTarget.root, currentManifest);
-  initRepo(kiloTarget.root, [...Object.keys(currentFiles), MANIFEST_PATH]);
-  let bridgeKiloProbeCalls = 0; let kiloStderr = "";
-  const kiloCode = await runCli(["update", "--runtime", "kilo", "--target", kiloTarget.root, "--source-dir", source.root], {
-    stdout: { write: () => {} },
-    stderr: { write: (value) => { kiloStderr += value; } },
-    kiloVersionProbe: () => { bridgeKiloProbeCalls += 1; return "7.8.8"; },
-  });
-  assert.equal(kiloCode, 0, kiloStderr);
-  assert.equal(bridgeKiloProbeCalls, 1, "Kilo runtime compatibility is checked for the 3.1.2 → 3.2.0 route");
-  assert.equal(fs.readFileSync(path.join(kiloTarget.root, ".agents/skills/cnp-content-page/SKILL.md"), "utf8"), "Codex skill adapter\n");
-  assert.equal(execFileSync("git", ["log", "-1", "--pretty=%s"], { cwd: kiloTarget.root, encoding: "utf8" }).trim(), "chore: actualizar CN Pilot a 3.2.0");
+
 });
 
 test("current updater can move a 3.1.1 baseline directly to stable Codex paths", async (t) => {
@@ -1489,10 +1455,9 @@ test("current updater can move a 3.1.1 baseline directly to stable Codex paths",
   execFileSync("git", ["remote", "add", "origin", SOURCE_REPOSITORY], { cwd: source.root });
 
   let stderr = "";
-  const code = await runCli(["update", "--runtime", "kilo", "--target", target.root, "--source-dir", source.root], {
+  const code = await runCli(["update", "--runtime", "codex", "--target", target.root, "--source-dir", source.root], {
     stdout: { write: () => {} },
     stderr: { write: (value) => { stderr += value; } },
-    kiloVersionProbe: () => "7.8.8",
   });
   assert.equal(code, 0, stderr);
   assert.equal(fs.readFileSync(path.join(target.root, ".cn-pilot-version"), "utf8"), "3.2.0\n");
@@ -1578,7 +1543,7 @@ test("status with same version is read-only and does not create a remote", async
   assert.match(stdout, /Update available: NO/);
   assert.match(stdout, /Installed: 1\.4\.0/);
   assert.match(stdout, /Active task: none/);
-  assert.match(stdout, /Kilo PASS/);
+  assert.match(stdout, /Codex updater path PASS/);
   assert.equal(execFileSync("git", ["status", "--porcelain"], { cwd: target.root, encoding: "utf8" }), before);
   assert.equal(execFileSync("git", ["remote"], { cwd: target.root, encoding: "utf8" }), "");
 
@@ -1607,68 +1572,6 @@ test("status with same version is read-only and does not create a remote", async
   assert.match(stdout, /Active task: INVALID/);
   assert.match(stdout, /Active task reason: missing required field "status"/);
   assert.equal(execFileSync("git", ["status", "--porcelain"], { cwd: target.root, encoding: "utf8" }), before);
-});
-
-test("Kilo version probe is deterministic in tests while unknown/incompatible runtimes still block updates", async (t) => {
-  const target = fixture(t); const source = fixture(t);
-  const sourceCore = "source core\n"; const oldCore = "baseline core\n"; const updater = "fixture updater\n";
-  const managedPaths = [".cn-pilot-version", ".cn-pilot/CORE.md", ".cn-pilot/update/updater.mjs"];
-  source.put(source.root, ".cn-pilot-version", "1.4.0\n");
-  source.put(source.root, ".cn-pilot/CORE.md", sourceCore);
-  source.put(source.root, ".cn-pilot/update/updater.mjs", updater);
-  const latest = manifest("1.4.0", [
-    entry(".cn-pilot-version", "1.4.0\n"), entry(".cn-pilot/CORE.md", sourceCore), entry(".cn-pilot/update/updater.mjs", updater),
-  ]);
-  writeManifestFile(source.root, latest);
-  initRepo(source.root, [...managedPaths, MANIFEST_PATH]);
-  execFileSync("git", ["remote", "add", "origin", "https://github.com/LuisYGM/cn-pilot.git"], { cwd: source.root });
-
-  target.put(target.root, ".cn-pilot-version", "1.3.0\n");
-  target.put(target.root, ".cn-pilot/CORE.md", oldCore);
-  target.put(target.root, ".cn-pilot/update/updater.mjs", updater);
-  const installed = manifest("1.3.0", [
-    entry(".cn-pilot-version", "1.3.0\n"), entry(".cn-pilot/CORE.md", oldCore), entry(".cn-pilot/update/updater.mjs", updater),
-  ]);
-  writeManifestFile(target.root, installed);
-  target.put(target.root, ".gitignore", "/.cn-pilot/runtime/\n");
-  initRepo(target.root, [...managedPaths, MANIFEST_PATH, ".gitignore"]);
-
-  const statusWith = async (kiloVersionProbe) => {
-    let stdout = ""; let stderr = "";
-    const code = await runCli(["status", "--target", target.root, "--source-dir", source.root], {
-      stdout: { write: (value) => { stdout += value; } },
-      stderr: { write: (value) => { stderr += value; } },
-      kiloVersionProbe,
-    });
-    assert.equal(code, 0, stderr);
-    return stdout;
-  };
-
-  const compatibleStatus = await statusWith(() => "7.8.8");
-  assert.match(compatibleStatus, /Kilo PASS/);
-  assert.match(compatibleStatus, /Ready to update\./);
-
-  const incompatibleStatus = await statusWith(() => "7.8.7");
-  assert.match(incompatibleStatus, /Kilo BLOCK\/UNKNOWN/);
-  assert.doesNotMatch(incompatibleStatus, /Ready to update\./);
-
-  const unknownStatus = await statusWith(() => null);
-  assert.match(unknownStatus, /Kilo BLOCK\/UNKNOWN/);
-  assert.doesNotMatch(unknownStatus, /Ready to update\./);
-
-  const before = execFileSync("git", ["status", "--porcelain"], { cwd: target.root, encoding: "utf8" });
-  for (const kiloVersionProbe of [() => "7.8.7", () => null]) {
-    let stderr = "";
-    const code = await runCli(["update", "--target", target.root, "--source-dir", source.root], {
-      stdout: { write() {} },
-      stderr: { write: (value) => { stderr += value; } },
-      kiloVersionProbe,
-    });
-    assert.equal(code, 1);
-    assert.match(stderr, /INCOMPATIBLE_RUNTIME/);
-    assert.equal(fs.readFileSync(path.join(target.root, ".cn-pilot/CORE.md"), "utf8"), oldCore, "incompatible/unknown Kilo never writes Core files");
-    assert.equal(execFileSync("git", ["status", "--porcelain"], { cwd: target.root, encoding: "utf8" }), before);
-  }
 });
 
 test("end-to-end local source → plan → apply → Core QA → versioned commit", async (t) => {
@@ -1963,4 +1866,142 @@ test("manifest generator requires SemVer bump when managed distribution changes"
   assert.throws(() => buildManifest(root, { files: ["AGENTS.md"], previousManifest: old }), { code: "VERSION_BUMP_REQUIRED" });
   put(root, ".cn-pilot-version", "1.4.0\n");
   assert.equal(buildManifest(root, { files: ["AGENTS.md"], previousManifest: old }).cnPilotVersion, "1.4.0");
+});
+
+const distributionRoot = new URL("../../", import.meta.url);
+const stable323 = "00748a87cfaba0a06999ee2836d8ffa0cb6d2fec";
+const historical312 = "16fde010b8d2def695eafc89ac53bb6d2e45f5b9";
+
+function gitFixture(cwd, ...args) {
+  return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+}
+
+function nativeSource(t) {
+  const source = fixture(t);
+  const distro = JSON.parse(fs.readFileSync(new URL(MANIFEST_PATH, distributionRoot), "utf8"));
+  const paths = [...distro.managedFiles.map(({ path: item }) => item), MANIFEST_PATH];
+  for (const relative of paths) source.put(source.root, relative, fs.readFileSync(new URL(relative, distributionRoot)));
+  initRepo(source.root, paths);
+  gitFixture(source.root, "remote", "add", "origin", SOURCE_REPOSITORY);
+  return source.root;
+}
+
+function historicalTarget(t, revision) {
+  const target = fixture(t);
+  gitFixture(process.cwd(), "clone", "--quiet", "--no-local", "--no-checkout", ".", target.root);
+  gitFixture(target.root, "checkout", "--quiet", "-B", "proyecto", revision);
+  gitFixture(target.root, "remote", "remove", "origin");
+  gitFixture(target.root, "config", "user.name", "CN Pilot QA");
+  gitFixture(target.root, "config", "user.email", "qa@example.invalid");
+  return target;
+}
+
+function invokeUpdater(scriptRoot, verb, target, source) {
+  try {
+    return { code: 0, output: execFileSync(process.execPath,
+      [path.join(scriptRoot, ".cn-pilot/update/updater.mjs"), verb, "--runtime", "codex",
+        "--target", target, "--source-dir", source], { cwd: target, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) };
+  } catch (error) {
+    return { code: error.status, output: error.stdout + error.stderr };
+  }
+}
+
+test("updater distribuido: 3.2.3 y 3.1.2 → 4.0.0 con datos, personalizaciones y Git limpio", (t) => {
+  const source = nativeSource(t);
+  for (const revision of [stable323, historical312]) {
+    const target = historicalTarget(t, revision);
+    const read = (item) => fs.readFileSync(path.join(target.root, item), "utf8");
+    const before = JSON.parse(read(MANIFEST_PATH));
+    const previousHead = gitFixture(target.root, "rev-parse", "HEAD");
+    const data = {
+      "PROYECTO.md": "Contexto conservado\n",
+      "recursos/original.txt": "Fuente original\n",
+      "artefactos/entrega.txt": "Resultado\n",
+      "producto/index.txt": "Producción\n",
+      ".kilo/skills/privada/SKILL.md": "Skill personal anterior\n",
+      ".agents/skills/privada/SKILL.md": "Skill personal nativa\n",
+      ".codex/agents/personal.toml": "Configuración de esta persona\n",
+      "kilo.jsonc": "Configuración anterior del usuario\n",
+    };
+    for (const [relative, contents] of Object.entries(data)) target.put(target.root, relative, contents);
+    gitFixture(target.root, "add", "--", ...Object.keys(data));
+    gitFixture(target.root, "commit", "-qm", "datos privados del fixture");
+    const withData = gitFixture(target.root, "rev-parse", "HEAD");
+    const oldUpdate = invokeUpdater(target.root, "update", target.root, source);
+    assert.notEqual(oldUpdate.code, 0, oldUpdate.output);
+    assert.match(oldUpdate.output, /INVALID_MANIFEST/);
+    assert.equal(gitFixture(target.root, "rev-parse", "HEAD"), withData);
+    assert.equal(gitFixture(target.root, "status", "--porcelain"), "");
+    assert.notEqual(previousHead, withData);
+
+    const status = invokeUpdater(source, "status", target.root, source);
+    assert.equal(status.code, 0, status.output);
+    assert.match(status.output, /Ready to update/);
+    const updated = invokeUpdater(source, "update", target.root, source);
+    assert.equal(updated.code, 0, updated.output);
+    assert.match(updated.output, /Core QA: PASS/);
+    const after = verifyManifestFiles(target.root).manifest;
+    const retained = new Set(after.managedFiles.map(({ path: item }) => item));
+    for (const { path: item } of before.managedFiles) {
+      if (!retained.has(item)) assert.ok(!fs.existsSync(path.join(target.root, item)), item);
+    }
+    for (const [relative, contents] of Object.entries(data)) assert.equal(read(relative), contents);
+    assert.equal(gitFixture(target.root, "rev-list", "--count", withData + "..HEAD"), "1");
+    assert.equal(gitFixture(target.root, "status", "--porcelain"), "");
+    const retry = invokeUpdater(source, "update", target.root, source);
+    assert.equal(retry.code, 0, retry.output);
+    assert.match(retry.output, /up to date/);
+  }
+});
+
+test("actualizar a 4.0.0 bloquea un checkpoint y un archivo retirado modificado", (t) => {
+  const source = nativeSource(t);
+  const target = historicalTarget(t, stable323);
+  const file = ".kilo/agents/redactor.md";
+  const head = gitFixture(target.root, "rev-parse", "HEAD");
+  const checkpoint = target.put(target.root, ".cn-pilot/runtime/active-task.json", JSON.stringify(activeCheckpoint()));
+  const blocked = invokeUpdater(source, "update", target.root, source);
+  assert.match(blocked.output, /ACTIVE_TASK/);
+  assert.ok(fs.existsSync(checkpoint));
+  fs.unlinkSync(checkpoint);
+
+  const content = "Personalización confirmada\n";
+  const customized = target.put(target.root, file, content);
+  gitFixture(target.root, "add", "--", file);
+  gitFixture(target.root, "commit", "-qm", "personaliza archivo administrado");
+  const modified = gitFixture(target.root, "rev-parse", "HEAD");
+  assert.notEqual(modified, head);
+  const conflict = invokeUpdater(source, "update", target.root, source);
+  assert.match(conflict.output, /CONFLICTS.*upstream removes a locally modified file/);
+  assert.equal(fs.readFileSync(customized, "utf8"), content);
+  assert.equal(gitFixture(target.root, "rev-parse", "HEAD"), modified);
+  assert.equal(gitFixture(target.root, "status", "--porcelain"), "");
+});
+
+test("si QA falla tras aplicar 4.0.0, se puede recuperar el baseline sin tocar datos del proyecto", (t) => {
+  const source = nativeSource(t);
+  const target = historicalTarget(t, stable323);
+  const data = "Contenido del cliente que debe seguir intacto\n";
+  const dataPath = target.put(target.root, "recursos/cliente.txt", data);
+  const originalIgnore = fs.readFileSync(path.join(target.root, ".gitignore"), "utf8");
+  target.put(target.root, ".gitignore", originalIgnore.replace(/^\/\.cn-pilot\/runtime\/\r?\n/m, ""));
+  gitFixture(target.root, "add", "--", ".gitignore", "recursos/cliente.txt");
+  gitFixture(target.root, "commit", "-qm", "personaliza el fixture");
+  const head = gitFixture(target.root, "rev-parse", "HEAD");
+  const baseline = JSON.parse(fs.readFileSync(path.join(target.root, MANIFEST_PATH), "utf8"));
+  const upstream = JSON.parse(fs.readFileSync(path.join(source, MANIFEST_PATH), "utf8"));
+  const plan = planUpdate(target.root, baseline, upstream);
+  const blocked = invokeUpdater(source, "update", target.root, source);
+  assert.match(blocked.output, /POST_APPLY_QA_FAILED/);
+  assert.equal(gitFixture(target.root, "rev-parse", "HEAD"), head);
+  const restore = plan.actions.filter(({ type }) => type !== "add").map(({ path: item }) => item);
+  gitFixture(target.root, "restore", "--source", head, "--worktree", "--", MANIFEST_PATH, ...restore);
+  for (const { path: item, sha256 } of plan.actions.filter(({ type }) => type === "add")) {
+    const file = path.join(target.root, item);
+    assert.equal(hashBytes(fs.readFileSync(file), item), sha256);
+    fs.unlinkSync(file);
+  }
+  assert.equal(verifyManifestFiles(target.root).manifest.cnPilotVersion, "3.2.3");
+  assert.equal(fs.readFileSync(dataPath, "utf8"), data);
+  assert.equal(gitFixture(target.root, "status", "--porcelain"), "");
 });

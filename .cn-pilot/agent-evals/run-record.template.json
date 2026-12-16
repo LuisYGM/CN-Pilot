@@ -7,7 +7,6 @@
   "durationSource": "",
   "sourceCommit": "",
   "coreVersion": "",
-  "kiloVersion": "",
   "model": null,
   "configurationFingerprint": "",
   "configurationScope": "",
@@ -23,6 +22,14 @@
   "defects": [],
   "humanInterventions": [],
   "durationMs": null,
-  "tokenUsage": {"input": null, "output": null, "total": null, "source": null},
-  "limitations": []
+  "tokenUsage": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "source": null
+  },
+  "limitations": [],
+  "codexVersion": null,
+  "delegations": null,
+  "reads": null
 }

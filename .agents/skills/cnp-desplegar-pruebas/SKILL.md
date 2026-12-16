@@ -3,6 +3,6 @@ name: cnp-desplegar-pruebas
 description: Despliega a staging usando el método documentado, con manifiesto y smoke test.
 ---
 
-# CN Pilot: desplegar-pruebas
+# desplegar-pruebas
 
-Sigue `.cn-pilot/adapters/codex/RUNTIME.md` y carga el procedimiento canónico completo desde `.kilo/commands/desplegar-pruebas.md`, junto con los recursos enlazados que sean necesarios. Ejecuta el contrato canónico para la tarea actual; esta entrada no lo reemplaza.
+Verifica el destino de pruebas y su aislamiento de producción. Aplica cnp-release-deployment o cnp-deploy-wordpress con el alcance autorizado. Verifica el flujo real, el estado activo y la recuperación. Ante fallo, sigue la reversión acordada.

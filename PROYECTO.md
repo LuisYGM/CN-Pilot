@@ -1,14 +1,13 @@
 # Proyecto
 
-> Contexto canónico del proyecto. Jefe de proyecto registra aquí hechos estables verificados; no es diario ni especificación completa. Completar progresivamente mediante `/nuevo-proyecto`.
+> Contexto del proyecto. Registra aquí objetivo, alcance y hechos estables verificados cuando ayuden a continuar.
 
 ## Identidad
 
 - **Nombre:** Pending
-- **Perfil especializado (opcional, por entregable si procede):** Pending / N/A
 - **Repositorio o carpeta:** Pending
 - **Control de versiones:** Git local / Git con remoto / No inicializado / Pending
-- **Versión de CN Pilot Core:** 3.2.3
+- **Versión de CN Pilot Core:** 4.0.0
 
 ## Objetivo
 
@@ -44,7 +43,7 @@ Para cada entregable material: nombre/referencia estable, objetivo y formato (in
 
 > Registra ubicaciones observadas o decididas; estos campos no crean ni exigen carpetas.
 
-Los campos de runtime/stack que siguen son opcionales y solo corresponden a software; usa N/A para otros medios. Fuentes de producción editables pueden vivir en `producto/` con su estructura nativa; documentos autónomos/exportaciones en `artefactos/`. Conserva ubicaciones nativas existentes con razón documentada sin wrappers/migraciones de software (BF-074). Con varios entregables registra sus raíces significativas, no un único stack universal.
+Los campos de runtime/stack que siguen son opcionales y solo corresponden a software; usa N/A para otros medios. Fuentes de producción editables pueden vivir en `producto/` con su estructura nativa; documentos autónomos/exportaciones en `artefactos/`. Conserva ubicaciones nativas existentes con razón documentada sin wrappers/migraciones de software. Con varios entregables registra sus raíces significativas, no un único stack universal.
 
 - **Baseline/layout policy:** Greenfield / Existing / Pending
 - **Workspace layout mode:** containers canónicos / Existing compatibility exception documentada (software) / Pending
@@ -77,7 +76,7 @@ Ejemplos orientativos: sitio estático → container/root `producto/`, entry `pr
 
 ## Capacidades
 
-Las claves siguientes son compatibilidad web opcional, no catálogo cerrado ni evidencia de herramientas instaladas/conectadas. Añade únicamente capacidades requeridas por entregables reales. Si una selección especializada es material, aplica BF-075 y conserva solo la decisión durable y la evidencia no sensible pertinente; revalida disponibilidad antes del uso.
+Las claves siguientes son compatibilidad web opcional, no catálogo cerrado ni evidencia de herramientas instaladas/conectadas. Añade únicamente capacidades requeridas por entregables reales. Si una selección especializada es material, conserva solo la decisión durable y la evidencia no sensible pertinente; revalida disponibilidad antes del uso.
 
 ```yaml
 content: false

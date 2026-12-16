@@ -1,0 +1,1 @@
+La versión de escritorio mantiene el perfil horizontal. Cuando el bloque ya no cabe, coloca el avatar arriba, conserva su forma circular y deja margen lateral. El título sigue alineado a la izquierda.

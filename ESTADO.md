@@ -1,6 +1,6 @@
 # Estado actual
 
-> Estado operativo resumido: qué ocurre ahora, bloqueos reales y siguiente paso útil. No es diario ni changelog; Git conserva el historial. Jefe de proyecto lo mantiene solo ante cambios materiales.
+> Punto de continuidad vigente, con bloqueos reales y siguiente paso cuando haga falta.
 
 ## Situación
 Contexto del proyecto aún sin inicializar.
@@ -18,4 +18,4 @@ Ninguna tarea activa.
 Ninguno.
 
 ## Siguiente paso recomendado
-Ejecutar `/nuevo-proyecto` o explicar en lenguaje natural qué se quiere conseguir.
+Describe el primer resultado cuando estés listo.

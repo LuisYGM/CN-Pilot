@@ -7,7 +7,7 @@ import { validateWorkspaceTarget } from "./prepare.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const suite = JSON.parse(fs.readFileSync(new URL("./multidisciplinary.json", import.meta.url), "utf8"));
-const SCAFFOLD = ["AGENTS.md", "kilo.jsonc", ".cn-pilot-version", ".cn-pilot/NUCLEO.md", ".kilo/agents", ".kilo/commands", ".kilo/skills"];
+const SCAFFOLD = ["AGENTS.md", ".cn-pilot-version", ".cn-pilot/NUCLEO.md", ".agents/skills", ".cn-pilot/config", ".cn-pilot/plantillas", ".cn-pilot/documentacion"];
 
 // Sin Git, commits, conexiones, config global ni modificación de permisos.
 export function prepareMultidisciplinary(id, targetPath, { tempRoot = os.tmpdir() } = {}) {

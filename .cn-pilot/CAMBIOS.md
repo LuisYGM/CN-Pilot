@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.0.0
+
+- CN Pilot usa instrucciones y skills nativas de Codex.
+- Se retiran los perfiles, agentes administrados y adaptadores anteriores. El updater conserva los datos del proyecto y protege las personalizaciones locales.
+
 ## [3.2.3] - 2026-11-17
 
 - Publica la retirada del agente Revisor y de su flujo automatizado, manteniendo la revisión independiente bajo responsabilidad del usuario y las comprobaciones técnicas de cada especialista.

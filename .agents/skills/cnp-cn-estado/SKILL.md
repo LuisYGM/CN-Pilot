@@ -3,6 +3,6 @@ name: cnp-cn-estado
 description: Consulta la versión instalada y actualizaciones estables de CN Pilot.
 ---
 
-# CN Pilot: cn-estado
+# cn-estado
 
-Sigue `.cn-pilot/adapters/codex/RUNTIME.md` y carga el procedimiento canónico completo desde `.kilo/commands/cn-estado.md`, junto con los recursos enlazados que sean necesarios. Ejecuta el contrato canónico para la tarea actual; esta entrada no lo reemplaza.
+Consulta versión, disponibilidad de actualización, estado de Git y checkpoint según [la guía de actualización](../../../.cn-pilot/documentacion/ACTUALIZACIONES.md). La consulta no autoriza cambios al proyecto.

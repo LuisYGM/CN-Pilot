@@ -3,6 +3,6 @@ name: cnp-punto-control
 description: Verifica una unidad lógica, actualiza estado cuando corresponde y crea commits locales en español si Git existe.
 ---
 
-# CN Pilot: punto-control
+# punto-control
 
-Sigue `.cn-pilot/adapters/codex/RUNTIME.md` y carga el procedimiento canónico completo desde `.kilo/commands/punto-control.md`, junto con los recursos enlazados que sean necesarios. Ejecuta el contrato canónico para la tarea actual; esta entrada no lo reemplaza.
+Para trabajo que precise continuidad, sigue la sección de recuperación del [núcleo](../../../.cn-pilot/NUCLEO.md). Comprueba la ruta literal y Git. Conserva checkpoints ajenos y actualiza únicamente la evidencia y el siguiente paso necesarios para recuperar tu tarea.

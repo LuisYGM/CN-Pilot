@@ -8,8 +8,10 @@ import { fileURLToPath } from "node:url";
 export const SOURCE_REPOSITORY = "https://github.com/LuisYGM/cn-pilot.git";
 export const STABLE_BRANCH = "main";
 export const MANIFEST_PATH = ".cn-pilot/update/manifest.json";
-export const MANAGED_ROOTS = ["AGENTS.md", ".cn-pilot-version", ".cn-pilot/", ".kilo/agents/", ".kilo/skills/", ".kilo/commands/", ".agents/skills/", ".codex/agents/"];
-export const UPDATER_RUNTIMES = Object.freeze(["kilo", "codex"]);
+export const MANAGED_ROOTS = ["AGENTS.md", ".cn-pilot-version", ".cn-pilot/", ".agents/skills/"];
+const LEGACY_MANAGED_ROOTS = [".kilo/agents/", ".kilo/skills/", ".kilo/commands/", ".codex/agents/"];
+const RETIRED_CORE_ROOTS = [".cn-pilot/adapters/", ".cn-pilot/perfiles/"];
+export const UPDATER_RUNTIMES = Object.freeze(["codex"]);
 export const PROJECT_OWNED_PATHS = [
   "PROYECTO.md", "REQUISITOS.md", "ESTADO.md", "DECISIONES.md", "ARTEFACTOS.md", "README.md",
   "producto/", "recursos/", "artefactos/", ".env", ".env.*", "secrets/",
@@ -74,8 +76,9 @@ export function normalizeManagedPath(value) {
   const parts = value.split("/");
   if (parts.some((part) => !part || part === "." || part === ".." || part.includes(":") || /[\x00-\x1f\x7f]/.test(part) || /[ .]$/.test(part) || /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?$/i.test(part))) fail("INVALID_PATH", "Manifest contains a non-canonical managed path.");
   const normalized = parts.join("/");
-  if (normalized === ".cn-pilot/runtime" || normalized.startsWith(".cn-pilot/runtime/") || parts.some((part) => /^\.env(?:\.|$)/i.test(part) || part.toLowerCase() === "secrets")) fail("PROTECTED_PATH", `Protected path is not distributable: ${normalized}`);
-  const allowed = MANAGED_ROOTS.some((root) => root.endsWith("/") ? normalized.startsWith(root) : normalized === root);
+  const portable = normalized.toLowerCase();
+  if (portable === ".cn-pilot/runtime" || portable.startsWith(".cn-pilot/runtime/") || parts.some((part) => /^\.env(?:\.|$)/i.test(part) || ["secrets", ".git"].includes(part.toLowerCase()))) fail("PROTECTED_PATH", `Protected path is not distributable: ${normalized}`);
+  const allowed = [...MANAGED_ROOTS, ...LEGACY_MANAGED_ROOTS].some((root) => root.endsWith("/") ? normalized.startsWith(root) : normalized === root);
   if (!allowed || PROJECT_OWNED_PATHS.some((protectedPath) => protectedPath.endsWith("/") ? normalized.startsWith(protectedPath) : protectedPath.endsWith(".*") ? normalized.startsWith(protectedPath.slice(0, -1)) : normalized === protectedPath)) {
     fail("PROTECTED_PATH", `Path is outside CN Pilot managed roots: ${normalized}`);
   }
@@ -141,20 +144,22 @@ export function validateManifest(value) {
   if (!VERSION.test(manifest.cnPilotVersion ?? "")) fail("INVALID_MANIFEST", "Manifest has an invalid CN Pilot SemVer.");
   if (manifest.sourceRepository !== SOURCE_REPOSITORY || manifest.stableBranch !== STABLE_BRANCH) fail("INVALID_SOURCE", "Manifest source must be the canonical CN Pilot main branch.");
   if (manifest.sourceCommit !== null && (typeof manifest.sourceCommit !== "string" || !/^[a-f0-9]{40,64}$/i.test(manifest.sourceCommit))) fail("INVALID_MANIFEST", "Manifest source commit is invalid.");
-  if (!manifest.compatibility || manifest.compatibility.nodeMin !== "20.0.0" || manifest.compatibility.kiloMin !== "7.8.8") fail("INVALID_MANIFEST", "Manifest compatibility requirements are invalid.");
-  if (Object.hasOwn(manifest, "updaterRuntimes")) {
-    if (!Array.isArray(manifest.updaterRuntimes) || !manifest.updaterRuntimes.length) fail("INVALID_MANIFEST", "Manifest updater runtimes must be a non-empty array.");
-    const seenRuntimes = new Set();
-    for (const runtime of manifest.updaterRuntimes) {
-      if (!UPDATER_RUNTIMES.includes(runtime) || seenRuntimes.has(runtime)) fail("INVALID_MANIFEST", "Manifest updater runtimes contain an unsupported or duplicate runtime.");
-      seenRuntimes.add(runtime);
-    }
+  const native = compareVersions(manifest.cnPilotVersion, "4.0.0") >= 0;
+  const compatibility = manifest.compatibility;
+  if (compatibility?.nodeMin !== "20.0.0" || (native ? Object.hasOwn(compatibility, "kiloMin") : compatibility.kiloMin !== "7.8.8")) {
+    fail("INVALID_MANIFEST", "Manifest compatibility requirements are invalid.");
+  }
+  const runtimes = manifest.updaterRuntimes;
+  if (native ? (!Array.isArray(runtimes) || runtimes.length !== 1 || runtimes[0] !== "codex")
+    : (runtimes !== undefined && (!Array.isArray(runtimes) || !runtimes.length || new Set(runtimes).size !== runtimes.length || runtimes.some((item) => !["kilo", "codex"].includes(item))))) {
+    fail("INVALID_MANIFEST", "Manifest updater runtimes are invalid.");
   }
   if (!Array.isArray(manifest.managedFiles) || !Array.isArray(manifest.addedFiles) || !Array.isArray(manifest.removedFiles) || !Array.isArray(manifest.migrations)) fail("INVALID_MANIFEST", "Manifest file or migration lists are invalid.");
   const seen = new Set(); const portableNames = new Set();
   for (const item of manifest.managedFiles) {
     if (!item || typeof item !== "object") fail("INVALID_MANIFEST", "Manifest file entry is invalid.");
     const relative = normalizeManagedPath(item.path);
+    if (native && isRetired(relative)) fail("PROTECTED_PATH", "Retired paths cannot be distributed: " + relative);
     const portable = relative.toLocaleLowerCase("en-US");
     if (relative === MANIFEST_PATH || relative !== item.path || seen.has(relative) || portableNames.has(portable) || !HASH.test(item.sha256 ?? "")) fail("INVALID_MANIFEST", `Manifest path/hash is invalid or duplicated: ${relative}`);
     seen.add(relative);
@@ -215,6 +220,11 @@ export function verifyManifestMetadata(root, manifestInput = readManifest(root))
   return { manifest, hashesDeclared: manifest.managedFiles.length };
 }
 
+function isRetired(relative) {
+  const portable = relative.toLowerCase();
+  return [...LEGACY_MANAGED_ROOTS, ...RETIRED_CORE_ROOTS].some((prefix) => portable.startsWith(prefix));
+}
+
 function isManaged(relative) {
   try { return normalizeManagedPath(relative) === relative; } catch { return false; }
 }
@@ -238,10 +248,12 @@ export function verifyTrackedManifest(root, manifestInput = readManifest(root)) 
 export function buildManifest(root, { files = listTrackedManagedFiles(root), sourceCommit = null, previousManifest = null } = {}) {
   const version = fs.readFileSync(safePath(root, ".cn-pilot-version"), "utf8").trim();
   semverParts(version);
-  const names = [...new Set(files.map(normalizeManagedPath).filter((item) => item !== MANIFEST_PATH))].sort();
+  const native = compareVersions(version, "4.0.0") >= 0;
+  const names = [...new Set(files.map(normalizeManagedPath).filter((item) => item !== MANIFEST_PATH && (!native || !isRetired(item))))].sort();
   const managedFiles = names.map((relative) => ({ path: relative, sha256: hashFile(root, relative) }));
   const prior = previousManifest ? validateManifest(previousManifest).managedFiles.map(({ path: item }) => item) : [];
   const currentSet = new Set(names); const priorSet = new Set(prior);
+  const sameVersion = previousManifest?.cnPilotVersion === version;
   if (previousManifest) {
     const oldMap = manifestMap(validateManifest(previousManifest));
     const newMap = new Map(managedFiles.map((item) => [item.path, item.sha256]));
@@ -255,11 +267,11 @@ export function buildManifest(root, { files = listTrackedManagedFiles(root), sou
     sourceRepository: SOURCE_REPOSITORY,
     stableBranch: STABLE_BRANCH,
     sourceCommit: sourceCommit ?? null,
-    compatibility: { nodeMin: "20.0.0", kiloMin: "7.8.8" },
-    updaterRuntimes: [...UPDATER_RUNTIMES],
+    compatibility: native ? { nodeMin: "20.0.0" } : { nodeMin: "20.0.0", kiloMin: "7.8.8" },
+    updaterRuntimes: native ? [...UPDATER_RUNTIMES] : ["kilo", "codex"],
     managedFiles,
-    addedFiles: previousManifest ? names.filter((item) => !priorSet.has(item)) : [],
-    removedFiles: previousManifest ? prior.filter((item) => !currentSet.has(item)) : [],
+    addedFiles: sameVersion ? previousManifest.addedFiles : names.filter((item) => previousManifest && !priorSet.has(item)),
+    removedFiles: sameVersion ? previousManifest.removedFiles : prior.filter((item) => !currentSet.has(item)),
     migrations: compareVersions(version, "2.0.0") >= 0 ? [{
       id: MAJOR_MIGRATION_ID,
       from: "1.0.0",
@@ -478,6 +490,11 @@ const POST_APPLY_QA_3_2_CHECK_IDS = Object.freeze(POST_APPLY_QA_CHECK_IDS.includ
   ? [...POST_APPLY_QA_CHECK_IDS]
   : [...POST_APPLY_QA_CHECK_IDS, "codex.adapter"]);
 
+export const NATIVE_QA_CHECK_IDS = Object.freeze([
+  "core.version", "core.paths", "core.optionalScaffold", "skills.native", "security.managedPaths",
+  "runtime.gitignore", "distribution.manifest",
+]);
+
 const OPTIONAL_POST_APPLY_WARNING = Object.freeze({
   id: "core.optionalScaffold",
   status: "WARN",
@@ -488,7 +505,9 @@ const OPTIONAL_POST_APPLY_WARNING = Object.freeze({
 
 export function classifyPostApplyQa(qa, expectedVersion) {
   if (typeof expectedVersion !== "string" || !VERSION.test(expectedVersion)) return null;
-  const expectedCheckIds = compareVersions(expectedVersion, "3.2.0") >= 0 ? POST_APPLY_QA_3_2_CHECK_IDS : POST_APPLY_QA_3_1_2_CHECK_IDS;
+  const expectedCheckIds = compareVersions(expectedVersion, "4.0.0") >= 0
+    ? NATIVE_QA_CHECK_IDS
+    : compareVersions(expectedVersion, "3.2.0") >= 0 ? POST_APPLY_QA_3_2_CHECK_IDS : POST_APPLY_QA_3_1_2_CHECK_IDS;
   if (qa?.schemaVersion !== 1 || qa.version !== expectedVersion
     || !Array.isArray(qa.checks) || !Array.isArray(qa.findings) || qa.checks.length !== expectedCheckIds.length) return null;
   const checkIds = qa.checks.map((check) => check?.id);
@@ -644,30 +663,11 @@ export function inspectInstallation(cwd) {
   return { root, status: "MANAGED" };
 }
 
-function detectKiloVersion() {
-  let kilo = run("kilo", ["--version"], process.cwd(), { allowFailure: true });
-  if (!kilo.ok && process.platform === "win32") {
-    // Kilo's Windows launcher may be a .ps1/.cmd shim, which spawnSync cannot execute directly.
-    const powershell = spawnSync("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "$c=Get-Command kilo -ErrorAction Stop; & $c.Source --version"], { cwd: os.homedir(), encoding: "utf8", windowsHide: true, maxBuffer: 1024 * 1024 });
-    kilo = { ok: !powershell.error && powershell.status === 0, stdout: powershell.stdout ?? "" };
-  }
-  const kiloVersion = kilo.ok ? kilo.stdout.trim().match(/\d+\.\d+\.\d+/)?.[0] : null;
-  return kiloVersion ?? null;
-}
-
-function checkCompatibility(manifest, { runtime = "kilo", kiloVersionProbe = detectKiloVersion } = {}) {
-  const nodeOk = compareVersions(process.versions.node.split("-")[0].split(".").slice(0, 3).join("."), manifest.compatibility.nodeMin) >= 0;
-  if (!UPDATER_RUNTIMES.includes(runtime)) fail("UNSUPPORTED_RUNTIME", `Unsupported updater runtime: ${runtime}.`);
-  const updaterRuntimes = manifest.updaterRuntimes ?? ["kilo"];
-  const runtimeSupported = updaterRuntimes.includes(runtime);
-  let kiloVersion = null;
-  let runtimeOk = runtimeSupported;
-  if (runtime === "kilo" && runtimeSupported) {
-    const rawKiloVersion = kiloVersionProbe();
-    kiloVersion = typeof rawKiloVersion === "string" ? rawKiloVersion.trim().match(/\d+\.\d+\.\d+/)?.[0] ?? null : null;
-    runtimeOk = kiloVersion ? compareVersions(kiloVersion, manifest.compatibility.kiloMin) >= 0 : false;
-  }
-  return { runtime, nodeVersion: process.versions.node, nodeOk, runtimeSupported, runtimeVersion: kiloVersion, runtimeOk, kiloVersion, kiloOk: runtime === "kilo" ? runtimeOk : null, ok: nodeOk && runtimeOk };
+function checkCompatibility(manifest, { runtime = "codex" } = {}) {
+  if (!UPDATER_RUNTIMES.includes(runtime)) fail("UNSUPPORTED_RUNTIME", "Unsupported updater runtime: " + runtime);
+  const nodeOk = compareVersions(process.versions.node, manifest.compatibility.nodeMin) >= 0;
+  const runtimeSupported = manifest.updaterRuntimes?.includes(runtime) ?? false;
+  return { runtime, nodeVersion: process.versions.node, nodeOk, runtimeSupported, runtimeOk: runtimeSupported, ok: nodeOk && runtimeSupported };
 }
 
 function sourceRootFor(scriptPath) { return path.resolve(path.dirname(scriptPath), "../.."); }
@@ -724,7 +724,7 @@ function checkUntrackedCollision(root, git, actions) {
   }
 }
 
-function writeStatus(root, upstream, commit, writer = process.stdout, { runtime = "kilo", kiloVersionProbe = detectKiloVersion } = {}) {
+function writeStatus(root, upstream, commit, writer = process.stdout, { runtime = "codex" } = {}) {
   const git = inspectGit(root);
   const installedVersion = versionFromFile(root);
   const active = checkActiveTask(root);
@@ -740,7 +740,7 @@ function writeStatus(root, upstream, commit, writer = process.stdout, { runtime 
     const baseline = readManifest(root);
     plan = planUpdate(root, baseline, upstream);
   } catch (error) { localError = `${error.code ?? "BASELINE_ERROR"}: ${error.message}`; }
-  const compatibility = checkCompatibility(upstream, { runtime, kiloVersionProbe });
+  const compatibility = checkCompatibility(upstream, { runtime });
   const conflicts = plan?.conflicts.length ?? 0;
   const available = installedVersion !== "unknown" && (installedVersion !== upstream.cnPilotVersion || Boolean(plan?.actions.length));
   const localMods = plan ? new Set([
@@ -755,9 +755,9 @@ function writeStatus(root, upstream, commit, writer = process.stdout, { runtime 
     `Source: LuisYGM/CN-Pilot ${STABLE_BRANCH} (${commit.slice(0, 12)})`,
     `Project Git: ${git.branch ?? "detached"} @ ${git.head.slice(0, 12)}; tracked changes ${git.trackedChanges.length ? "YES" : "no"}`,
     `Runtime: ${runtime}`,
-    `Compatibility: ${compatibility.nodeOk ? "Node PASS" : "Node BLOCK"}; ${runtime === "kilo" ? (compatibility.runtimeOk ? "Kilo PASS" : "Kilo BLOCK/UNKNOWN") : (compatibility.runtimeOk ? "Codex updater path PASS" : "Codex updater path BLOCK")}`,
+    `Compatibility: ${compatibility.nodeOk ? "Node PASS" : "Node BLOCK"}; ${compatibility.runtimeOk ? "Codex updater path PASS" : "Codex updater path BLOCK"}`,
     `Managed files: unchanged ${plan?.unchanged ?? "?"}; planned ${plan?.actions.length ?? "?"}; local modifications ${localMods}; conflicts ${conflicts}`,
-    `Migration: ${majorMigration ? "MAJOR 1.x → 2.0 REQUIRED" : upstream.migrations.length ? "required" : "none"}`,
+    `Migration: ${majorMigration ? "MAJOR 1.x → 2.0 REQUIRED" : "none"}`,
     ...(majorMigration ? [`Project data moves: ${majorMigration.moves.map(({ from, to }) => `${from} → ${to}`).join(", ") || "none"}`, `Project data preserved: ${majorMigration.preserved.map(({ path: item, reason }) => `${item} (${reason})`).join("; ") || "none"}`, `Migration conflicts: ${majorMigration.conflicts.map(({ from, to }) => `${from} → ${to}`).join(", ") || "none"}`] : []),
     `Active task: ${active.exists ? active.status : "none"}`,
   ];
@@ -772,18 +772,16 @@ function writeStatus(root, upstream, commit, writer = process.stdout, { runtime 
   return { installedVersion, upstreamVersion: upstream.cnPilotVersion, available, plan, majorMigration, compatibility, active, localError, commit };
 }
 
-async function updateExisting(root, sourceRoot, { autoCommit = true, runtime = "kilo", kiloVersionProbe = detectKiloVersion } = {}) {
+async function updateExisting(root, sourceRoot, { autoCommit = true, runtime = "codex" } = {}) {
   const git = inspectGit(root);
   if (!git.branch) fail("DETACHED_HEAD", "Update blocked: project is not on a named Git branch.");
   if (git.trackedChanges.length) fail("DIRTY_TRACKED_TREE", "Update blocked: tracked working tree changes present.");
   const active = checkActiveTask(root);
   if (active.blocked) fail("ACTIVE_TASK", `Update blocked: active CN Pilot task (${active.status}).`);
   const source = verifySource(sourceRoot);
-  const compatibility = checkCompatibility(source.manifest, { runtime, kiloVersionProbe });
+  const compatibility = checkCompatibility(source.manifest, { runtime });
   if (!compatibility.ok) {
-    const requirement = runtime === "kilo"
-      ? `Kilo ${compatibility.kiloVersion ?? "unknown"}; requires Kilo >=${source.manifest.compatibility.kiloMin}`
-      : `${runtime} updater path is ${compatibility.runtimeSupported ? "available" : "not enabled by the distribution manifest"}`;
+    const requirement = runtime + " updater path is not enabled by the distribution manifest";
     fail("INCOMPATIBLE_RUNTIME", `Update blocked: Node ${compatibility.nodeVersion} and ${requirement}; requires Node >=${source.manifest.compatibility.nodeMin}.`);
   }
   const baseline = readManifest(root);
@@ -843,7 +841,7 @@ export function planLegacyBootstrap(root, upstreamInput, preservePaths = []) {
   return { mode: "LEGACY BOOTSTRAP MODE", installedVersion: localVersion, latestVersion: upstream.cnPilotVersion, actions, reviewRequired, preserved, upstreamFiles: new Set(upstream.managedFiles.map((item) => item.path)) };
 }
 
-async function runLegacyBootstrap(targetRoot, sourceRoot, { approveLegacy = false, preserve = [], output = process.stdout, runtime = "kilo", kiloVersionProbe = detectKiloVersion } = {}) {
+async function runLegacyBootstrap(targetRoot, sourceRoot, { approveLegacy = false, preserve = [], output = process.stdout, runtime = "codex" } = {}) {
   const root = path.resolve(targetRoot);
   const git = inspectGit(root);
   if (!git.branch) fail("DETACHED_HEAD", "Legacy bootstrap blocked: project is not on a named Git branch.");
@@ -851,7 +849,7 @@ async function runLegacyBootstrap(targetRoot, sourceRoot, { approveLegacy = fals
   const active = checkActiveTask(root);
   if (active.blocked) fail("ACTIVE_TASK", `Legacy bootstrap blocked: active CN Pilot task (${active.status}).`);
   const source = verifySource(sourceRoot);
-  const compatibility = checkCompatibility(source.manifest, { runtime, kiloVersionProbe });
+  const compatibility = checkCompatibility(source.manifest, { runtime });
   if (!compatibility.ok) fail("INCOMPATIBLE_RUNTIME", "Legacy bootstrap blocked: runtime does not meet manifest requirements.");
   if (fs.existsSync(path.join(root, ...MANIFEST_PATH.split("/")))) fail("ALREADY_MANAGED", "Baseline manifest already exists; use normal update mode.");
   const plan = planLegacyBootstrap(root, source.manifest, preserve);
@@ -905,11 +903,10 @@ function parseArgs(argv) {
   return options;
 }
 
-// The injectable probe supports deterministic module tests; the CLI entrypoint uses the real detector by default.
-export async function runCli(argv = process.argv.slice(2), { stdout = process.stdout, stderr = process.stderr, kiloVersionProbe = detectKiloVersion } = {}) {
+export async function runCli(argv = process.argv.slice(2), { stdout = process.stdout, stderr = process.stderr } = {}) {
   try {
     const options = parseArgs(argv);
-    if (!options.command || !["manifest", "verify-manifest", "status", "update", "bootstrap", "migrate"].includes(options.command)) fail("USAGE", "Usage: updater.mjs manifest|verify-manifest|status|update|bootstrap|migrate [--target PATH] [--source-dir PATH] [--runtime kilo|codex] [--approve-legacy] [--approve-migration] [--preserve MANAGED_PATH] [--cleanup-source].");
+    if (!options.command || !["manifest", "verify-manifest", "status", "update", "bootstrap", "migrate"].includes(options.command)) fail("USAGE", "Usage: updater.mjs manifest|verify-manifest|status|update|bootstrap|migrate [--target PATH] [--source-dir PATH] [--runtime codex] [--approve-legacy] [--approve-migration] [--preserve MANAGED_PATH] [--cleanup-source].");
     if (options.runtime && !["status", "update", "bootstrap"].includes(options.command)) fail("USAGE", "--runtime is only valid with status, update, and bootstrap.");
     if (options.command === "manifest" || options.command === "verify-manifest") {
       const root = path.resolve(options.target ?? ROOT);
@@ -974,7 +971,7 @@ export async function runCli(argv = process.argv.slice(2), { stdout = process.st
     if (options.command === "bootstrap") {
       const sourceRoot = options.sourceDir ? path.resolve(options.sourceDir) : sourceRootFor(fileURLToPath(import.meta.url));
       if (options.cleanupSource && sourceRoot !== path.join(target, ".cn-pilot", "runtime", "cn-pilot-update-source")) fail("UNSAFE_CLEANUP_PATH", "--cleanup-source only accepts the documented runtime bootstrap clone.");
-      const result = await runLegacyBootstrap(target, sourceRoot, { approveLegacy: options.approveLegacy, preserve: options.preserve, output: stdout, runtime: options.runtime ?? "kilo", kiloVersionProbe });
+      const result = await runLegacyBootstrap(target, sourceRoot, { approveLegacy: options.approveLegacy, preserve: options.preserve, output: stdout, runtime: options.runtime ?? "codex" });
       if (result.applied && options.cleanupSource) {
         try { cleanupBootstrapSource(target, sourceRoot); }
         catch (error) { stderr.write(`Cleanup warning: update succeeded; temporary source remains (${error.code ?? "error"}).\n`); }
@@ -991,8 +988,8 @@ export async function runCli(argv = process.argv.slice(2), { stdout = process.st
     let result;
     await withSource(target, options.sourceDir, (sourceRoot) => {
       const source = verifySource(sourceRoot);
-      if (options.command === "status") result = writeStatus(target, source.manifest, source.commit, stdout, { runtime: options.runtime ?? "kilo", kiloVersionProbe });
-      else return updateExisting(target, sourceRoot, { runtime: options.runtime ?? "kilo", kiloVersionProbe }).then((value) => { result = value; });
+      if (options.command === "status") result = writeStatus(target, source.manifest, source.commit, stdout, { runtime: options.runtime ?? "codex" });
+      else return updateExisting(target, sourceRoot, { runtime: options.runtime ?? "codex" }).then((value) => { result = value; });
     });
     return 0;
   } catch (error) {

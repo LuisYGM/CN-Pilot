@@ -7,9 +7,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, "../..");
-const CORE_FILES = ["AGENTS.md", ".gitignore", "kilo.jsonc", ".cn-pilot-version", ".cn-pilot/NUCLEO.md"];
-const CORE_CONFIG_PATHS = [...CORE_FILES, ".kilo/agents", ".kilo/commands", ".kilo/skills"];
-const CORE_CONFIG_DIRECTORIES = [".kilo/agents/", ".kilo/commands/", ".kilo/skills/"];
+const CORE_FILES = ["AGENTS.md", ".gitignore", ".cn-pilot-version", ".cn-pilot/NUCLEO.md", ".cn-pilot/config/responsive.json"];
+const CORE_CONFIG_PATHS = [...CORE_FILES, ".agents/skills", ".cn-pilot/plantillas", ".cn-pilot/documentacion"];
+const CORE_CONFIG_DIRECTORIES = [".agents/skills/", ".cn-pilot/plantillas/", ".cn-pilot/documentacion/"];
 
 function isInside(parent, child) {
   const relative = path.relative(parent, child);
@@ -72,11 +72,11 @@ function hashTree(root) {
 
 function hashConfiguration(workspace) {
   const relativeFiles = [...CORE_FILES];
-  for (const directory of [".kilo/agents", ".kilo/commands", ".kilo/skills"]) {
+  for (const directory of [".agents/skills", ".cn-pilot/plantillas", ".cn-pilot/documentacion"]) {
     const walk = (folder) => {
       for (const item of fs.readdirSync(folder, { withFileTypes: true })) {
         const absolute = path.join(folder, item.name);
-        if (item.isSymbolicLink()) throw new Error(`Refusing symlink in Kilo config: ${absolute}`);
+        if (item.isSymbolicLink()) throw new Error(`Refusing symlink in project configuration: ${absolute}`);
         if (item.isDirectory()) walk(absolute);
         else relativeFiles.push(path.relative(workspace, absolute).split(path.sep).join("/"));
       }
@@ -90,9 +90,6 @@ function hashConfiguration(workspace) {
 function fingerprintScenario(scenario) {
   const contract = {
     id: scenario.id,
-    mode: scenario.mode,
-    agent: scenario.agent,
-    expectedOwner: scenario.expectedOwner ?? null,
     fixture: scenario.fixture,
     request: scenario.request,
     acceptance: scenario.acceptance
@@ -108,7 +105,7 @@ function scaffoldWorkspace(workspace) {
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.copyFileSync(from, to);
   }
-  for (const directory of [".kilo/agents", ".kilo/commands", ".kilo/skills"]) {
+  for (const directory of [".agents/skills", ".cn-pilot/plantillas", ".cn-pilot/documentacion"]) {
     copyTree(path.join(REPO_ROOT, directory), path.join(workspace, directory), { exclude: new Set([".gitignore", "agent-manager.json"]) });
   }
 }
@@ -130,14 +127,13 @@ export function validateCoreSourceState(statusOutput, allowDirtyCore = false) {
 }
 
 function assertCoreSourceStable(allowDirtyCore) {
-  const branch = run("git", ["-C", REPO_ROOT, "branch", "--show-current"], REPO_ROOT);
-  if (branch.status !== 0 || branch.stdout.trim() !== "main") throw new Error("Prepare Agent Evals only from the real main checkout.");
   const status = run("git", ["-C", REPO_ROOT, "status", "--porcelain", "--", ...CORE_CONFIG_PATHS], REPO_ROOT);
   if (status.status !== 0) throw new Error("Cannot inspect Core prompt/config source status.");
   return validateCoreSourceState(status.stdout, allowDirtyCore);
 }
 
 function setupFixture(scenario, workspace) {
+  if (scenario.workspaceMode === "empty") return { baselineCommit: null, setupTest: null };
   const fixtureRoot = path.resolve(REPO_ROOT, ".cn-pilot/agent-evals", scenario.fixture);
   if (!isInside(path.resolve(REPO_ROOT, ".cn-pilot/agent-evals/fixtures"), fixtureRoot)) throw new Error("Scenario fixture escapes the eval fixture root.");
 
@@ -193,16 +189,12 @@ export function prepareEval(evalId, targetPath, { allowDirtyCore = false } = {})
   try {
     scaffoldWorkspace(target);
     const setup = setupFixture(scenario, target);
-    const kilo = process.platform === "win32"
-      ? run("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "kilo --version"], target)
-      : run("kilo", ["--version"], target);
     const setupRecord = {
       evalId,
       preparedAt: new Date().toISOString(),
       coreVersion: fs.readFileSync(path.join(target, ".cn-pilot-version"), "utf8").trim(),
       sourceCommit: run("git", ["-C", REPO_ROOT, "rev-parse", "HEAD"], REPO_ROOT).stdout.trim(),
       sourceConfigState,
-      kiloVersion: kilo.status === 0 ? kilo.stdout.trim() : null,
       model: null,
       scenarioFingerprint: fingerprintScenario(scenario),
       workspaceFingerprint: hashTree(target),

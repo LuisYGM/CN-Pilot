@@ -3,6 +3,6 @@ name: cnp-diagnostico
 description: Diagnostica localmente la integridad estructural del Core de CN Pilot sin modificarlo.
 ---
 
-# CN Pilot: diagnostico
+# diagnostico
 
-Sigue `.cn-pilot/adapters/codex/RUNTIME.md` y carga el procedimiento canónico completo desde `.kilo/commands/diagnostico.md`, junto con los recursos enlazados que sean necesarios. Ejecuta el contrato canónico para la tarea actual; esta entrada no lo reemplaza.
+Ejecuta node .cn-pilot/qa/core-check.mjs desde la raíz. Para verificar íntegramente una distribución canónica usa también node .cn-pilot/update/updater.mjs verify-manifest. Informa de los checks fallidos y su causa. Repara únicamente si se solicita.

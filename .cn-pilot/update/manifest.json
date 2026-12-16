@@ -1,265 +1,279 @@
 {
   "schemaVersion": 1,
-  "cnPilotVersion": "3.2.3",
+  "cnPilotVersion": "4.0.0",
   "sourceRepository": "https://github.com/LuisYGM/cn-pilot.git",
   "stableBranch": "main",
   "sourceCommit": null,
   "compatibility": {
-    "nodeMin": "20.0.0",
-    "kiloMin": "7.8.8"
+    "nodeMin": "20.0.0"
   },
   "updaterRuntimes": [
-    "kilo",
     "codex"
   ],
   "managedFiles": [
     {
       "path": ".agents/skills/cnp-accessibility-review/SKILL.md",
-      "sha256": "f8392735d6146225abfcd7e9398829953aa21463aace0cb967b20cb8f2d79181"
+      "sha256": "25da1d684d2c2c6bdcd2f89e281357aba7158d52cb5290f059681ad750f74863"
     },
     {
       "path": ".agents/skills/cnp-analytics-instrumentation/SKILL.md",
-      "sha256": "844659f40e5fb7d9539097e9d025d1cd1cda907d9655dd2b71953b0fc0962aa6"
+      "sha256": "f275cfae743641772ef5eb370be9975f4fa588a48e6149d2308358f813195aeb"
     },
     {
       "path": ".agents/skills/cnp-api-integration/SKILL.md",
-      "sha256": "854cdf32a99e03eee5543f754022e9d9b5970f610883a70fef0574c0aaa62571"
+      "sha256": "7878c55a34eb8df1bdb35dcad51563661d4149e78ea530ea9bfc62085f35878a"
     },
     {
       "path": ".agents/skills/cnp-application-ui/SKILL.md",
-      "sha256": "a38d10ab853e759a3cbe668e56fb86e0eb6707b08aad18abf357b4aeabc1cac1"
+      "sha256": "bdc9bd4c382b7fe7b1acc622628073e8c2291c484c0b445179560bf28253413a"
     },
     {
       "path": ".agents/skills/cnp-auth-access-control/SKILL.md",
-      "sha256": "c16c992570f08678c22cd6315934118560e7cc5874caa7d44abc2374db1a199d"
+      "sha256": "e14dd56f88cdffdc73dbf379f9359082455386f158aca06d7e36eb99ab54104c"
     },
     {
       "path": ".agents/skills/cnp-automation-integrations/SKILL.md",
-      "sha256": "e5617c1a8f0953b12b0e585e0b419c597e5615198cbe71ac1fa17038868830eb"
+      "sha256": "963839b99562bf80a465ddb6d6dbd6a3746db68808ca287752cf658e782181b4"
     },
     {
       "path": ".agents/skills/cnp-bricks/SKILL.md",
-      "sha256": "bd0b046f2b00512f9839b04a66f1caa0d75e9b5b525bbb7dee7a65827cc1f5c4"
+      "sha256": "7bebde4bf242fc6fcd6fa08fcb3d1e009d0343ab66669924714a8abc2db988b1"
     },
     {
       "path": ".agents/skills/cnp-cn-actualizar/SKILL.md",
-      "sha256": "7f5250083d2b542ebf13f83eee8b1afe544e6a09efe373e73b83b80d771b7ceb"
+      "sha256": "499be65a6ebb5c28f0f16052dfe3c3008dcc00d15b6e5fa84f76227e462a0794"
     },
     {
       "path": ".agents/skills/cnp-cn-estado/SKILL.md",
-      "sha256": "d6e15e164e656838f7b3a8218a883c39ed469490898945e086470f8e2c5d269f"
+      "sha256": "e53598c60bdf0d6939fcb61088edf4fd133b2f484d78c42de32d5b8e8a98eb0d"
     },
     {
       "path": ".agents/skills/cnp-commit/SKILL.md",
-      "sha256": "60854f662aa10a82b13d63b5435c3184c8c86ccdbd8f0c877f4a2d9050927a0c"
+      "sha256": "a944fb2188851fe0b0409311c25bb2cdce885bf7006dd8a0aa99f4bd01567cc3"
     },
     {
       "path": ".agents/skills/cnp-contenido/SKILL.md",
-      "sha256": "8369c98c9b0923453a8eecb4bf5c6aff78a2770660828797b211761d1bbfa352"
+      "sha256": "efd268d2e5ed79f3d24999857b907d39b5829b4806a4876822448022114f54a3"
     },
     {
       "path": ".agents/skills/cnp-content-blog-seo/SKILL.md",
-      "sha256": "db3e34d134864b1cb22da51b8953c67daf1a14b1a69d50334ff397285bcdd0d6"
+      "sha256": "aac40ea6a501e505c49e75706fcefcfb4348dcd3c2d80bf13dda745a21e4deab"
     },
     {
       "path": ".agents/skills/cnp-content-page/SKILL.md",
-      "sha256": "e0629d3a833cb26cd543a032e9429a4ef7a43881df5358a23f80b6f4a93c5282"
+      "sha256": "62eb4de8097ee1c82f1c7b291918a448a042af6bda1679954ff082e07e61cfc1"
     },
     {
       "path": ".agents/skills/cnp-creative-web-experience/SKILL.md",
-      "sha256": "8b4f0a33b746ca051d9c1221e248810c62cb437800224056485647942acac7bb"
+      "sha256": "eb3737343e16c3a0829c70154a2c0b4d0504de38767100fcebd97ae5ee08c6a0"
     },
     {
       "path": ".agents/skills/cnp-database-migrations/SKILL.md",
-      "sha256": "45b6ad693d6a0ba689a15fdaddc20a185a9260254385083577396f32ce21ae85"
+      "sha256": "f208b114cfe4e029d0ea44f8e8239ea720a827a3577d2ec166eba720b2791996"
     },
     {
       "path": ".agents/skills/cnp-deploy-wordpress/SKILL.md",
-      "sha256": "ff22146e8d923edac9515c0f38a2383272466004968cca86b65a714c041569ff"
+      "sha256": "311921689255037253646f5581fd8a3731d688220ea23b04bc31d9f4cb6a7ba8"
     },
     {
       "path": ".agents/skills/cnp-depurar/SKILL.md",
-      "sha256": "4592bd5fd9cebf74a5ae1a10a721165bbb780f252e0c9c57f10cad10502bb57b"
+      "sha256": "defcb23c49781ce87fb88ebbbd02a9a8f4b5dc586905f0826cf8967415a99b13"
     },
     {
       "path": ".agents/skills/cnp-desplegar-pruebas/SKILL.md",
-      "sha256": "3c9b52b903b8c903dfef8fea20c070e239c8d004a2f5d9f650f0eeb4e2296b0a"
+      "sha256": "cdf683c764f9651547c2a536c595b2d2cfae8c1b12d400e8b99f8d46a4561883"
     },
     {
       "path": ".agents/skills/cnp-diagnostico/SKILL.md",
-      "sha256": "ed14dfe72c45f72eea478e5bc744fb2ceb06cd3eb1cc9ba028f6d89d07bc6d72"
+      "sha256": "c67efec5b0f97e1b98877e4644ed26c11ef209f6316849e86c12dd9a405d0873"
     },
     {
       "path": ".agents/skills/cnp-diseno/SKILL.md",
-      "sha256": "9e66f9b6d338f588121a32707584038d11874152282963042430b78095db525c"
+      "sha256": "2210ce0d2bcda04153cfd909f0de4c6f97a17804fb1fa44aa2e40762cc928189"
     },
     {
       "path": ".agents/skills/cnp-elementor/SKILL.md",
-      "sha256": "92aed2e6c5140a8cc84bbbc647521261931f9965d865826a4224f59c61dd7a54"
+      "sha256": "02de0e8c29bf244932c03c6f100159b5d1b3b6463d2de67f7d83bd71bacc7199"
     },
     {
       "path": ".agents/skills/cnp-entrega/SKILL.md",
-      "sha256": "f27faebed1a65e4973617dfa912b985c1829b2e4d6bb4ea41e4726178c704235"
+      "sha256": "f6dc16901356dc5a9b0ba32cf18683cf52f24e6dbe8700da0b2cc852ba77b6c8"
     },
     {
       "path": ".agents/skills/cnp-environment-dependency-management/SKILL.md",
-      "sha256": "e40e09c944684a608b82b9e14e16a478e3aea16749149f9e3ad671f257b9f1d0"
+      "sha256": "2a129d32ec4edb29ef2fa26f1bdf2d2b356cbdd8d28012468fae795da721fb21"
     },
     {
       "path": ".agents/skills/cnp-existing-site-audit/SKILL.md",
-      "sha256": "d7627189b1a16c3dc01247b53c5dd06efc723afe6e2616e00ab372630e5f4c45"
+      "sha256": "e01c97161ea946c43eb2e6c276f84855c46e1094053848bc4e5a8fd7c2a90942"
     },
     {
       "path": ".agents/skills/cnp-form-experience/SKILL.md",
-      "sha256": "8ae393128cc6def9adab633f11fe60d18aace3a9f2509a0de0843133b459a897"
+      "sha256": "bda51d1440ea281cac3520bebc93a20ce11de81a63757dd889af20aa5972f456"
     },
     {
       "path": ".agents/skills/cnp-frontend-architecture/SKILL.md",
-      "sha256": "fa2620c35aac6f5102eaa23826826faf9d4826e208efd27d88b1169c2eb6c009"
+      "sha256": "1b144363147f11dffec536a7079b8b98d1d2b1709bd2856377ad076007dc2373"
     },
     {
       "path": ".agents/skills/cnp-frontend-responsive/SKILL.md",
-      "sha256": "ddbab1b48a25abaeac0386f3bd03cf269ae74758875436f359adedbd0aed7c4e"
+      "sha256": "abd4dacf64331423d24dd907178a75fb7c1b6dc861c6a229412217f7aec93e6f"
     },
     {
       "path": ".agents/skills/cnp-git-checkpoint/SKILL.md",
-      "sha256": "53b86b435fb67ca2edf1c7f282ec73f82fda825d224bae16a0a59b32fea58ade"
+      "sha256": "7e0ec58f38f7fb65e18ac4b57fb8235fbe2bfa4873dcd8df76f9397f5629ca01"
     },
     {
       "path": ".agents/skills/cnp-maintenance-operations/SKILL.md",
-      "sha256": "f6aeffc09966152836f8060302b3b9175e573f8926a921a1a9c40c03299547f7"
+      "sha256": "6849e433d0e60a4f65b946a63040316ddb8fb1bf43bdf04afd033924f6614b7b"
     },
     {
       "path": ".agents/skills/cnp-motion-interaction/SKILL.md",
-      "sha256": "497b088681e7e4fc9a3f5e05c8f490340f1f7685e1c00697652af5d6bd3af98b"
+      "sha256": "9d31a5a1f7a3d46b8032d738ef914f0b2576cb82d9e0a3d28ee373b261f8036a"
     },
     {
       "path": ".agents/skills/cnp-nuevo-proyecto/SKILL.md",
-      "sha256": "b2637d7214f29748a2bac9b7a8da6ca241a96a1795d0541c32872a01214954b3"
+      "sha256": "9c52ce818c36d2b9aa14b4a8f339aa603c8b0b11ca10b40ff42f63257898bbe9"
     },
     {
       "path": ".agents/skills/cnp-page-composition/SKILL.md",
-      "sha256": "8182a9e24bf2e1966c83bfb8fd9e97fdd60feb639080d775d0a15296f0b0666b"
+      "sha256": "70657748c986f57bcc551dc6b6367a3b882a56867f05a479e254ee594fb34969"
     },
     {
       "path": ".agents/skills/cnp-performance-review/SKILL.md",
-      "sha256": "f5c5c1d301f6cfd3a8c1371a611952a9b93cf46a2e2c8e777361522224f956e3"
+      "sha256": "41347c1095929c9b7c72419a8cfdc3457cc2729394b1b0311f213980dba7d505"
     },
     {
       "path": ".agents/skills/cnp-plan/SKILL.md",
-      "sha256": "d96d33212f805727df5428a2d4cafae59d748f0a1b96b4709c17b4ae13cd3f6f"
+      "sha256": "17baec235c754dd8ac8a51515392e56cab0b0ae17dfaa1adbc1fdabd600811ff"
     },
     {
       "path": ".agents/skills/cnp-preparar-despliegue/SKILL.md",
-      "sha256": "decc1093bdef563dda6958a7b3dd370591c95f0f467c41f6a34c038eeb31aa00"
+      "sha256": "f927e91fc6540a4c6ce4ed0007bf11c8ad556c1b37893f900dee3c5a063ad62e"
     },
     {
       "path": ".agents/skills/cnp-product-discovery/SKILL.md",
-      "sha256": "f246ba278008ea7e15bb5498a4940c4eaf33abd06c5b62951bec92e78d101255"
+      "sha256": "591befdd40fa86d658712a2eea53f5465df7b0879c6ae3954cc3ad0145d66d64"
     },
     {
       "path": ".agents/skills/cnp-punto-control/SKILL.md",
-      "sha256": "1c72ee240fea682f325ce4c22cbc321a8c9071dc3e89bdf57caec76343ab2761"
+      "sha256": "12f24b5d74569bf05f35c7964de35fca5dca778400702aa8fe384a3639fe92b4"
     },
     {
       "path": ".agents/skills/cnp-release-deployment/SKILL.md",
-      "sha256": "aca1ca3914b72dd1b3425b057993f2a25a119c9d8696d0f51ea10db7ec7f4d12"
+      "sha256": "cddaf459d4fff0e967811a93e870b611283447613d99f9b84d8eab694b99d65b"
     },
     {
       "path": ".agents/skills/cnp-security-review/SKILL.md",
-      "sha256": "20e8af4c20f01e80ceadb02fe1da0f4c75cc9122883effa9285f3d98d029083b"
+      "sha256": "1f654d49365fa0740968d0c99ea7be45a555fb9293f7f6c52a66a21fa5833e60"
     },
     {
       "path": ".agents/skills/cnp-source-grounded-development/SKILL.md",
-      "sha256": "e0b5f990b176900b257ff76a22674134bdb1c6a3cd09f0148558a20312d415ce"
+      "sha256": "a4fe01f4212c20b2459dd291ae56438d6d5105eec1e7a88b8d1d2ef362799c0d"
     },
     {
       "path": ".agents/skills/cnp-systematic-debugging/SKILL.md",
-      "sha256": "609db9b44514f0fc2ea47cf57c304953bda706e027c48aa907598b2b0c070c62"
+      "sha256": "3854029bb18f43dc16ea450e8dc46caa9b04e14105a461ffda87445b234a9b37"
     },
     {
       "path": ".agents/skills/cnp-technical-seo/SKILL.md",
-      "sha256": "fad61294cfec93986a18e4fc5bd7eacdbd6527a4635a03918327c36b66ee7572"
+      "sha256": "e172bfdc1ee8da487e76ecb23f8447edbacd3de38a1626fc2ba132c82c3c6af6"
+    },
+    {
+      "path": ".agents/skills/cnp-technical-seo/references/audit-method.md",
+      "sha256": "521400a5aae8a83bb0a36755c44af449ac34477387a5c97d7df1e59c02440639"
+    },
+    {
+      "path": ".agents/skills/cnp-technical-seo/references/indexability-rendering.md",
+      "sha256": "0f0226628dfb2813e50d8ef49e5f8e4329d229fec853521b4cb03998287015cb"
+    },
+    {
+      "path": ".agents/skills/cnp-technical-seo/references/international-seo.md",
+      "sha256": "83f4077cc36a06454c3d346cdbb4d8c589fe7aab5b3fc76dd847b042c15ed19c"
+    },
+    {
+      "path": ".agents/skills/cnp-technical-seo/references/migrations.md",
+      "sha256": "50f16d5157208537bc2ec57e0e5bd74251e10398125b60801c10ce67f8b1e860"
+    },
+    {
+      "path": ".agents/skills/cnp-technical-seo/references/search-data.md",
+      "sha256": "05a604ce57760fbbef88b5b31685e48171c09acbb8e49f6c98eb4c143645f475"
+    },
+    {
+      "path": ".agents/skills/cnp-technical-seo/references/structured-data.md",
+      "sha256": "8b9b57004685f549ff7c9ba673f71d65cc8b920651f774b21b603ce2f1cdd796"
     },
     {
       "path": ".agents/skills/cnp-testing-strategy/SKILL.md",
-      "sha256": "cd1b4f82c0f121dd54a6206b66bc32ccffa5c4825ef3c0b497d6c8629db8d1c8"
+      "sha256": "de7bf2b9f29b4fa63841b43b032716803ac1fcb2e6da402237cd263ea8ffacc5"
     },
     {
       "path": ".agents/skills/cnp-tool-discovery/SKILL.md",
-      "sha256": "be603df34729387b6f105bc1518909a2dc7b1aa0268b7083aa85bf1b7d9d2afd"
+      "sha256": "36dbd60799d5c9499fb504a8af8db417c01f1a728ae3a81e94acf89644b78973"
     },
     {
       "path": ".agents/skills/cnp-ui-design-system/SKILL.md",
-      "sha256": "01ed5592057041b4599aeb375bee4ce1e13fa21e5f89c54716d6ca344831fcf7"
+      "sha256": "15f026219dedbc85f46e241322c8a7f1c4e909fc05ab4af007aa4757ace56b81"
     },
     {
       "path": ".agents/skills/cnp-ui-kit-construction/SKILL.md",
-      "sha256": "6dbfa31e8100df65d286e03c3262642670d758791a7759241be557aa60d98ee8"
+      "sha256": "51ba06727c8ef080e493ec5eb64f4a045e464e7e3810565a7c57253c41de4352"
     },
     {
       "path": ".agents/skills/cnp-visual-art-direction/SKILL.md",
-      "sha256": "ff6805a55bfcbc6e239df314882b3be709a875369c6d5a0f94aacf169bebb38e"
+      "sha256": "a44329f0fc037f71e5833d25150f5dff11bd35d9b755c7535574ad84126702fb"
     },
     {
       "path": ".agents/skills/cnp-visual-parity-review/SKILL.md",
-      "sha256": "f995b6c86760922e5e682924b5c90430cb3b8228ce5e0dc0478e9d451760336f"
+      "sha256": "b697a02a5563c5839ab08720afe9570c91b3413f78159b50d07bbcb14e632641"
     },
     {
       "path": ".agents/skills/cnp-web-strategy/SKILL.md",
-      "sha256": "cd5960cf45bb5fea179f0766804de1d0866e3a5c322ccc091704eb767831ce72"
+      "sha256": "7de79c701c193f485024df2d5b29f3c389e2f9c26eae52c8ed81d97397c7fff8"
     },
     {
       "path": ".agents/skills/cnp-webapp-testing/SKILL.md",
-      "sha256": "de5475b871a19bde0dc35b23fa0ab6082cccd43c3d508364310a736df045a0dc"
+      "sha256": "559776f287c4891fcd0bc8993c4d1a6a578b3d60858865ab6a91878ef4adf793"
     },
     {
       "path": ".agents/skills/cnp-woocommerce/SKILL.md",
-      "sha256": "8c6e3a6d6fd843607ab038a76d8e82736821110a5ccc186a6cf099a6d71b9787"
+      "sha256": "9b9eeae11dcbe9ae1ce19b3e87959c5d08de306f1707557e189e1ac5b58ac92a"
     },
     {
       "path": ".agents/skills/cnp-wordpress-content-modeling/SKILL.md",
-      "sha256": "9e4a804129a0c64e1a0e1dc2ec2ce193462f6b04bbdbae4be058e846aba8659e"
+      "sha256": "07e22b1f5d31651677cc192343f86c4b8826eeb5366159d4bbd31cdda7e3e361"
     },
     {
       "path": ".agents/skills/cnp-wordpress-plugin/SKILL.md",
-      "sha256": "13f6e8d996d4fc4606c4a5065f6a17b2bfdc77c30a05de81bf759dd68d33eaa0"
+      "sha256": "6eabe0dd5ec877045cc3c92a0a1c98b9c4f4821c8d51cce17bcb2574e911ab2e"
     },
     {
       "path": ".agents/skills/cnp-wordpress-theme-development/SKILL.md",
-      "sha256": "e8e41caa98fce9aad51ddbd1fc055be0b0706f4aa9c53aff5e3fadbe1d2613d2"
+      "sha256": "633d3f0cf23c4ada4df6c13f12dac1b4ada401b9b8a4016296c2edde456ff837"
     },
     {
       "path": ".agents/skills/cnp-wordpress/SKILL.md",
-      "sha256": "ec5138592fd6b5b1760815f8f776f68259cd60e9f80730765032a12616da5400"
+      "sha256": "c39c2c1780a3ddb1f0524ae82ae655c2bfd346066492632d988dbc29a33ccb5d"
     },
     {
       "path": ".cn-pilot-version",
-      "sha256": "8bac95a38f37afadb73bad656f4abdeaea9a73b43bc160a8ba2282b5d61018cf"
+      "sha256": "e1d49c569ae09b2ede16e2d83820a3809b35eb6c44c13ba9b5330598d6b8f43c"
     },
     {
       "path": ".cn-pilot/CAMBIOS.md",
-      "sha256": "45a6bc3e5382ff28b498795721b88c1579bb1c20814c265d2485b24b6c689647"
+      "sha256": "779a8bdcfe8ed7f01541ae583f7bbee6553b85069085992d801781ebce36ba25"
     },
     {
       "path": ".cn-pilot/MANIFIESTO.md",
-      "sha256": "634aa66b44a4b4fe0a2a75fedc86d60f57457cff7e6e33765ea0e70fc382c53d"
+      "sha256": "3a9a3dfd1fb6111da0c9c830770abe22b9dda9ae3a81e4ee1d4ebc213e8f515e"
     },
     {
       "path": ".cn-pilot/NUCLEO.md",
-      "sha256": "83755ff193a2ecab0cf38eecdaed9c2fa4e635877cb0f725f18edf1f06d3d0f8"
-    },
-    {
-      "path": ".cn-pilot/adapters/codex/RUNTIME.md",
-      "sha256": "1394b3ae72b87153c603e6ee5235d2f7041a5085750db006733fc5a622eb153a"
-    },
-    {
-      "path": ".cn-pilot/adapters/codex/generate-skills.mjs",
-      "sha256": "52aa9ad7f787417dec9931a9bd6b33802c1a211edd50bbde8693b805a3db4c04"
+      "sha256": "a0cd5f82521854e3afd6ea1b96ceaa321ee2be09371b02faf9873a32eff95433"
     },
     {
       "path": ".cn-pilot/agent-evals/README.md",
-      "sha256": "defdf3ea0f989d60419f4be3add1e8bde41576719f8908fde9891e1f920b6540"
+      "sha256": "4d4e0629b14629486d5fdcdc59c9baa67f30538c9f0a0d663ce812288e7691d4"
     },
     {
       "path": ".cn-pilot/agent-evals/fixtures/EVAL-001/producto/index.html",
@@ -322,24 +336,48 @@
       "sha256": "27b658fe161c0a88d843b33102b1fa0bc908db3993ffe294cc4de323c232a2b3"
     },
     {
+      "path": ".cn-pilot/agent-evals/fixtures/EVAL-006/DECISIONES.md",
+      "sha256": "0991c6e961163cd2e1c35f540e223f3e2b5bca20fcf566b17eaa3c2904e8679f"
+    },
+    {
+      "path": ".cn-pilot/agent-evals/fixtures/EVAL-006/producto/avatar.svg",
+      "sha256": "dd5f15c81fe3e6f56f7cd22ce924ee9ff762a676a90db4462f1dd8ac57a12bda"
+    },
+    {
+      "path": ".cn-pilot/agent-evals/fixtures/EVAL-006/producto/index.html",
+      "sha256": "81ce94fd57117c407c8f512db676df8f1468a09fe65695cc6b6f1739c1724940"
+    },
+    {
+      "path": ".cn-pilot/agent-evals/fixtures/EVAL-006/producto/style.css",
+      "sha256": "bc7a0390a4ee74e05a3a50f033db9d033ffa5cbb700ce472d01269ce83ecd8b4"
+    },
+    {
+      "path": ".cn-pilot/agent-evals/fixtures/EVAL-006/recursos/aprobada.md",
+      "sha256": "1607a4c87b12652dea767cf29abb3849fbe5fff65ba0121238158f8eef2590cd"
+    },
+    {
+      "path": ".cn-pilot/agent-evals/fixtures/EVAL-006/recursos/boceto-archivado.md",
+      "sha256": "0a79c94451ba64b8a324684a0d0ecf9acacf0a66ce5d4f7fbad0f6e797d40a19"
+    },
+    {
       "path": ".cn-pilot/agent-evals/multidisciplinary.json",
-      "sha256": "d9cddccf480e2b4de416e7e4e7c30e3c80ccd4225638bab97a6c7043603d3179"
+      "sha256": "0796c5f0353960f8fd7a88bbd9466c15835b244e4b1283d3b85e33dd21ea7c05"
     },
     {
       "path": ".cn-pilot/agent-evals/prepare-multidisciplinary.mjs",
-      "sha256": "d44df4551a2ea837214814515a93cfe3e4659618ff3df70faf44955e13e7dbd1"
+      "sha256": "9f96e0e917fbf796bc0cd5d533272b5e786f627103190ddca1f4c8714f3803c7"
     },
     {
       "path": ".cn-pilot/agent-evals/prepare.mjs",
-      "sha256": "be2de359ac419bc006c052dc46116d852a7b3116bb4541fcede6cd1d7f8a3f85"
+      "sha256": "6df0cbb37e472ab395cc9df19a598421a45ac2fa3adbb823f3f270511718da02"
     },
     {
       "path": ".cn-pilot/agent-evals/run-record.template.json",
-      "sha256": "f5b99090b3f220ae1c9e68ce66b6d4335ee53257519c48c64a0ecef78356b1b2"
+      "sha256": "1405c81624b92ab99f7c9c1645b799e9cf3e0286983d5eabff695b9d98b5e053"
     },
     {
       "path": ".cn-pilot/agent-evals/scenarios.json",
-      "sha256": "080746dc4f511af47fe72958f406b6853e379cb010c56dbbbf3f32c4a3a386ff"
+      "sha256": "7fdacd78ccf66e5931e56f5635866afa3de6697611f2ab9176233f5775c9a45d"
     },
     {
       "path": ".cn-pilot/config/responsive.json",
@@ -347,95 +385,27 @@
     },
     {
       "path": ".cn-pilot/documentacion/ACTUALIZACIONES.md",
-      "sha256": "05d7f2ae949b27410d1f5a3e025725c676e491a775daca4b8f7bbf9076ad4be4"
-    },
-    {
-      "path": ".cn-pilot/documentacion/CICLO-DE-VIDA.md",
-      "sha256": "8503542f355fa1cc9201a45f11bea7e1de50289d14144c5b469d6c9d6db5529a"
-    },
-    {
-      "path": ".cn-pilot/documentacion/COMANDOS.md",
-      "sha256": "3139ef1ed9dae3d3c8f9ffa97e6bf6a2cdaeb00e3c7afcf2bc29085370166aec"
+      "sha256": "1edc0076a5e89366535e525a21cf72638c77d463ce83d564b27c00b2176cd8e2"
     },
     {
       "path": ".cn-pilot/documentacion/CONFIGURACION-CODEX.md",
-      "sha256": "7e9176394d8d16cee8182630be1fdb93e6568877606d93efb4cff5e88c6858cb"
-    },
-    {
-      "path": ".cn-pilot/documentacion/CONFIGURACION-KILO.md",
-      "sha256": "9b9a2d5895e68b06d102012231fcc8a8d41a8516d13abe9e4188572bee6335ce"
-    },
-    {
-      "path": ".cn-pilot/documentacion/CONFIGURACION.md",
-      "sha256": "dff775aa7633adc2e05d4c267481a0dd0d4d072f5ec7457d54486bf550a0595b"
+      "sha256": "4fb64801a7be8d88cb6735b519e3ceea11dcb0e9ccee08b9899016d5dc2b69f0"
     },
     {
       "path": ".cn-pilot/documentacion/EMPIEZA-AQUI.md",
-      "sha256": "9bfc7298fed96d17951e410d39377b3bf88fc80a1134e67299de1aa2ef845759"
-    },
-    {
-      "path": ".cn-pilot/documentacion/ESTRATEGIA-DE-MODELOS.md",
-      "sha256": "ac0bdd40f17946f36f02698d629fd26f733993476f949cd471ca32f95741ba6b"
-    },
-    {
-      "path": ".cn-pilot/documentacion/FLUJO-DE-EQUIPO.md",
-      "sha256": "6938b57c042a12d1837d68b714284dcb565a47904a926cb644eaeda11d537044"
-    },
-    {
-      "path": ".cn-pilot/documentacion/FLUJO-GIT.md",
-      "sha256": "0d422dbfe12e344c985cb7f3ad0362bbf8476ed7f180fa676ac1be03513b5e26"
-    },
-    {
-      "path": ".cn-pilot/documentacion/GLOSARIO.md",
-      "sha256": "281546273afafbc908c05d13081615fd7697a99e4a98c1e20f743591fead34fa"
-    },
-    {
-      "path": ".cn-pilot/documentacion/INTERACCION-HUMANA.md",
-      "sha256": "bb16012866b2d34a32bcec80c4300d107a7fc53b5bc180547c9814854cca4519"
+      "sha256": "969610ac30e47e0c95439c70ef0095c4a41691787919225b474cba316ff36c10"
     },
     {
       "path": ".cn-pilot/documentacion/README.md",
-      "sha256": "f08a12d4dd2b750f9aaf44ad9a4a2dd17a968448685bdd964cecf0cf3df4a69a"
+      "sha256": "816bbe6ff53abc6226bf43f5aca4b0b3e06c5326d820a152171f3be48a6d427f"
     },
     {
       "path": ".cn-pilot/documentacion/SEGURIDAD.md",
-      "sha256": "33dddfc8ce09eccb3a1187b17680c56186eddee0ae1bebf57cae84b31bd2dec2"
+      "sha256": "3e411047483e5216310ca0bf196161240bbd373067463c8716b071b7a3a2b881"
     },
     {
       "path": ".cn-pilot/documentacion/SKILLS-Y-CAPACIDADES.md",
-      "sha256": "cfdedd0d7c93913892c84ed5311b93eb49c969cef9dbf08b03482001fb9d9c8d"
-    },
-    {
-      "path": ".cn-pilot/documentacion/SOLUCION-DE-PROBLEMAS.md",
-      "sha256": "c0ec7d66715aa8725bb4f9556d79e23898a07d83ab763458e63b658b1ec2f748"
-    },
-    {
-      "path": ".cn-pilot/perfiles/landing.md",
-      "sha256": "7128d042ee333ecd61e588e017c10363d3b86d823fb324da4136a321a89223d4"
-    },
-    {
-      "path": ".cn-pilot/perfiles/mantenimiento.md",
-      "sha256": "e0b08de6254254ac60b65e5a03432400c86fa8675e1f237ac6512d2b9519263e"
-    },
-    {
-      "path": ".cn-pilot/perfiles/plugin-wordpress.md",
-      "sha256": "3faa14147c496a1c4c33081a9af61828d25250878782b9a53df0ab7b7390e9cb"
-    },
-    {
-      "path": ".cn-pilot/perfiles/sitio-contenido.md",
-      "sha256": "7e360a44eb067c9339a1aa1efae9336b5c989b999ca1c5fab94817fcf18bcf4e"
-    },
-    {
-      "path": ".cn-pilot/perfiles/sitio-wordpress.md",
-      "sha256": "6d44b9aea80794383cdc31160591e683854d49ce3266587e376d7efddf2e313d"
-    },
-    {
-      "path": ".cn-pilot/perfiles/web-personalizada.md",
-      "sha256": "bcb5416604b9eaccf2851f9b69263a78f9fde0f8ba90cfb2c740877ba2a24cdb"
-    },
-    {
-      "path": ".cn-pilot/perfiles/woocommerce.md",
-      "sha256": "2dbae10b551d69ef8799359daa5f9e28d0b651afbdd1956502f03e84127a5415"
+      "sha256": "7c9e479276e9ea5b6a80a9dc291050ca6efc6ca34cde55c912d4cbf38d9579d6"
     },
     {
       "path": ".cn-pilot/plantillas/adr.md",
@@ -507,311 +477,134 @@
     },
     {
       "path": ".cn-pilot/qa/core-check.mjs",
-      "sha256": "a49db0d90d00a6015f3966cc04d2d9fecf329b843e44856899db8fca2ae5db01"
+      "sha256": "8fdf217e3e7bb2ff352192f1fcffcf3e312c2e87d9dc8d839f1aac4d799d9a04"
     },
     {
       "path": ".cn-pilot/qa/core-check.test.mjs",
-      "sha256": "06e779cf050a6750d7aabd5b0fd38baea026861addfb46db044c5dfbc97c4e1a"
+      "sha256": "4d97d440213427998fa2da41fbce0cb9e5fd990a24c8f8acd72d717e01865434"
     },
     {
       "path": ".cn-pilot/qa/multidisciplinary.test.mjs",
-      "sha256": "f9e4b14d2f545514019f16349c05b6fb4357b323f87ff13d124b9188b3e09d24"
+      "sha256": "2a84e24103b5a4fa8e35ea3aed8fa14b5248eb0bcc542b3960ebbc206add899a"
     },
     {
       "path": ".cn-pilot/update/updater.mjs",
-      "sha256": "6553b1f0253999f0af3873ecb1890515a576020f8817809cbe91a20137e6e8fe"
+      "sha256": "32205ab36e0f11fbe5215990089e0328b1479317cb77d2498eb8088af82dd18d"
     },
     {
       "path": ".cn-pilot/update/updater.test.mjs",
-      "sha256": "157e7785a8ef9436f791f403591502ef481182403a987d6aa5a504377166c622"
-    },
-    {
-      "path": ".codex/agents/arquitecto.toml",
-      "sha256": "e891d7081a2f3073a973398b540a163baa6538c8d03fa16e27ab323c8097766b"
-    },
-    {
-      "path": ".codex/agents/desarrollador.toml",
-      "sha256": "12e2e2c7fdceebef9a8a9aaebbcc91805955224ee81b9eca579838f1dfba0fcd"
-    },
-    {
-      "path": ".codex/agents/disenador.toml",
-      "sha256": "bd34fd67cd38614bcd2841f76ab9358b396ecbc3a37a08acefadb1b18aaa1ea1"
-    },
-    {
-      "path": ".codex/agents/redactor.toml",
-      "sha256": "c4f2ec4fb3dbeaf6c35b2ba3234ff936fc63289bd716f1e9b814ca48603308b4"
-    },
-    {
-      "path": ".kilo/agents/arquitecto.md",
-      "sha256": "c83c28c2cb3ca83eb1eeb593adcfd0614d3c505d1aad8a36a61379cec39d23e2"
-    },
-    {
-      "path": ".kilo/agents/desarrollador.md",
-      "sha256": "c471d0380803a7da446b2bbb953de19e3d4743d5b51b191efa81479c01b47a19"
-    },
-    {
-      "path": ".kilo/agents/disenador.md",
-      "sha256": "aa7caba2326fc8e3122b3ea35c6d0ae3ca7a2db56114aeeb618045eb608e34f2"
-    },
-    {
-      "path": ".kilo/agents/jefe-proyecto.md",
-      "sha256": "95ccbb61a0744fc3bc538f20a8096868b95ce4b146958c73c3ca125b8535fd69"
-    },
-    {
-      "path": ".kilo/agents/redactor.md",
-      "sha256": "634a128e97bc812e4f08c3d7173746ed8f7e7fb52b03683220252970631adff1"
-    },
-    {
-      "path": ".kilo/commands/cn-actualizar.md",
-      "sha256": "0f79c159f67a1dc9e8e5000b43e3c23e82d55dfcc1949b83b529094cdf2516ea"
-    },
-    {
-      "path": ".kilo/commands/cn-estado.md",
-      "sha256": "da34ebcbc85f82ac13ab07dfa0ee624ac3bdd3c7d31945586fca3b8b8556d87b"
-    },
-    {
-      "path": ".kilo/commands/commit.md",
-      "sha256": "f8f0e94ee1a9ceaa4a099fdac0edbc7bad92464ce942d77756d80dba1756e5de"
-    },
-    {
-      "path": ".kilo/commands/contenido.md",
-      "sha256": "d14ab8701e447ce0810ef9e9c298929106765ec5b7f16d0eab2a7479965f7fdf"
-    },
-    {
-      "path": ".kilo/commands/depurar.md",
-      "sha256": "a3b3ab15f1d9a44041e2662b3e39e22aea551144c7d1de155a76b612d3a56333"
-    },
-    {
-      "path": ".kilo/commands/desplegar-pruebas.md",
-      "sha256": "3acbe8f82cb0702e96bc61d27f68b26737986e1651a7bb169ab4a5ad2be595da"
-    },
-    {
-      "path": ".kilo/commands/diagnostico.md",
-      "sha256": "29ab5a774dbd57aa704fe986bdc4a983e045c1db2d18df7bf6ef78099a228381"
-    },
-    {
-      "path": ".kilo/commands/diseno.md",
-      "sha256": "a05e740817401882a0be5610af756aa559508bd2a9b4e921f5d18fb89558d038"
-    },
-    {
-      "path": ".kilo/commands/entrega.md",
-      "sha256": "1dcf9803bb00b353f19cd92b397e701790db1e6a8252406c727da5e7a4338080"
-    },
-    {
-      "path": ".kilo/commands/nuevo-proyecto.md",
-      "sha256": "6682351a68450940b1436bd4b7731d15f75e03630be96c1e7c6aab65b7e67199"
-    },
-    {
-      "path": ".kilo/commands/plan.md",
-      "sha256": "b990770b3108bfb9b4e0e3e54eaf377f3626cd5d84dbfbaa0b409c0e771fba69"
-    },
-    {
-      "path": ".kilo/commands/preparar-despliegue.md",
-      "sha256": "7a77da5888c6fb55d7847882e5dfb6ee2b0b010318022fcd1f9c202fa03b3153"
-    },
-    {
-      "path": ".kilo/commands/punto-control.md",
-      "sha256": "8b73cd87a854dd2e300aeeffd6cfca42a3bcdeeeee0df86a0a5bc587834478ef"
-    },
-    {
-      "path": ".kilo/skills/accessibility-review/SKILL.md",
-      "sha256": "e02df7d0bb616dcf7f3312badf088769731ce1e0633bb8f507d7a8afdf60ca55"
-    },
-    {
-      "path": ".kilo/skills/analytics-instrumentation/SKILL.md",
-      "sha256": "9433f4072002eb0835aad9b561e9086789f0cd9ae356337defdd933592223444"
-    },
-    {
-      "path": ".kilo/skills/api-integration/SKILL.md",
-      "sha256": "d4015230d746c7c8acb089c8e99eaaabdbd7408e2d195d6b0d4078a1916080af"
-    },
-    {
-      "path": ".kilo/skills/application-ui/SKILL.md",
-      "sha256": "3700cba3cc3a655068ac0b7ac9292a1d51594bf94887420d5ebe342ab130c3d1"
-    },
-    {
-      "path": ".kilo/skills/auth-access-control/SKILL.md",
-      "sha256": "facf8c3bb66a1aa19285f20653ce57da31844d81d85c5831da22fafa488c3aa8"
-    },
-    {
-      "path": ".kilo/skills/automation-integrations/SKILL.md",
-      "sha256": "213faf983a173a38962ceac613fe371addf7f86cd299d9c48dca0a7ebb4a53ad"
-    },
-    {
-      "path": ".kilo/skills/bricks/SKILL.md",
-      "sha256": "a5bad72d45aef8cbb6af01570db105b5d21b28e78fdc592d42818b4b0ae573e8"
-    },
-    {
-      "path": ".kilo/skills/content-blog-seo/SKILL.md",
-      "sha256": "ea3f5866613db6b54b94bc342d970d540e787ecefb3989f04c51b72de5a79fb8"
-    },
-    {
-      "path": ".kilo/skills/content-page/SKILL.md",
-      "sha256": "dca4bfe3ff67570c035b7c26bad1eeb9911e245e829d81b318f4169a3e921b40"
-    },
-    {
-      "path": ".kilo/skills/creative-web-experience/SKILL.md",
-      "sha256": "0ec4938941187cbc036a4f1ca9f83bd3ea493d3de2668dd286f8b5fdc27912d4"
-    },
-    {
-      "path": ".kilo/skills/database-migrations/SKILL.md",
-      "sha256": "a7b14941b992b681ab3192764ccaf6201a4e320833a5deef9eb77d77feeee3f7"
-    },
-    {
-      "path": ".kilo/skills/deploy-wordpress/SKILL.md",
-      "sha256": "6dcdc3cc3eca5e0ad53dc458dcf53b23243ee96aff98381f929561f29ffb96d6"
-    },
-    {
-      "path": ".kilo/skills/elementor/SKILL.md",
-      "sha256": "6f68e25e5c20e1c8c16666308096de4853f74fcf685a0934119a90a5075cee92"
-    },
-    {
-      "path": ".kilo/skills/environment-dependency-management/SKILL.md",
-      "sha256": "7e188973f2ce86aa97fde6190ae9343f51927852ce00009d64e25649a415c646"
-    },
-    {
-      "path": ".kilo/skills/existing-site-audit/SKILL.md",
-      "sha256": "366633dcf1d5401b1e91189a38bda5b656fcd1d5197ed097cfb4e66e5d8f4ccd"
-    },
-    {
-      "path": ".kilo/skills/form-experience/SKILL.md",
-      "sha256": "9dfce4e92171b6d08c6e53181c34dc7d1daac2c73432b134d94f2a6162b63e76"
-    },
-    {
-      "path": ".kilo/skills/frontend-architecture/SKILL.md",
-      "sha256": "5b32da5a3c20aefbd3d91766e92612064f76abcd893b50f1409f9b3ec4f6ca4d"
-    },
-    {
-      "path": ".kilo/skills/frontend-responsive/SKILL.md",
-      "sha256": "a29af10a31ea8b58dd2ccc2e8d17c9bab1a0e7aff19fe1a3bda5382e3a3066c7"
-    },
-    {
-      "path": ".kilo/skills/git-checkpoint/SKILL.md",
-      "sha256": "f276937c678a9e4cd7aa4160816ca318b485c4b66413eb10ae01eb4466d14162"
-    },
-    {
-      "path": ".kilo/skills/maintenance-operations/SKILL.md",
-      "sha256": "8be89420f181a6e913b7ac7772b7a01029805a006b3ed0e33c2f4309328f86bd"
-    },
-    {
-      "path": ".kilo/skills/motion-interaction/SKILL.md",
-      "sha256": "6f463295248311c12759eae45a2926b72c2d7f420759529d4777e611b29cff24"
-    },
-    {
-      "path": ".kilo/skills/page-composition/SKILL.md",
-      "sha256": "3028d95445d42947244a9241823f6c4568820f176c64baf0af04b85c5f7a3977"
-    },
-    {
-      "path": ".kilo/skills/performance-review/SKILL.md",
-      "sha256": "6a16bdd7c5479d31b306b16ea38de0bbbded4c2abb9b0adf8db40e978484c4d5"
-    },
-    {
-      "path": ".kilo/skills/product-discovery/SKILL.md",
-      "sha256": "f3b953efd437d620336ddcd6474f5dbe62c1ac59a2d89d12bc5637edbffc94e7"
-    },
-    {
-      "path": ".kilo/skills/release-deployment/SKILL.md",
-      "sha256": "0c49ff06e7554896ff073502c008f714cc4419cb17af6b6650fa611281a18bb6"
-    },
-    {
-      "path": ".kilo/skills/security-review/SKILL.md",
-      "sha256": "79f4326d517f3b7380f0ef844924b0c1b23906b8fadbdcc2abd75944399f59f0"
-    },
-    {
-      "path": ".kilo/skills/source-grounded-development/SKILL.md",
-      "sha256": "c6976aec70b5ce56d29667e03580c7efe3d0d0dbe0bc4d59a6b55fb945ed9dce"
-    },
-    {
-      "path": ".kilo/skills/systematic-debugging/SKILL.md",
-      "sha256": "a7cb49042b732507d7e387545457ff91710c3d770273dddfefebe8a084e97e05"
-    },
-    {
-      "path": ".kilo/skills/technical-seo/SKILL.md",
-      "sha256": "63c96492b25465b0d8e3c8aa441f3f0768d927b06e80a297bf2423ec4476336c"
-    },
-    {
-      "path": ".kilo/skills/technical-seo/references/audit-method.md",
-      "sha256": "164a2354a5ae11a768f9992e40740262f3073a4a2f69251ad9ec83938300b13a"
-    },
-    {
-      "path": ".kilo/skills/technical-seo/references/indexability-rendering.md",
-      "sha256": "0f0226628dfb2813e50d8ef49e5f8e4329d229fec853521b4cb03998287015cb"
-    },
-    {
-      "path": ".kilo/skills/technical-seo/references/international-seo.md",
-      "sha256": "83f4077cc36a06454c3d346cdbb4d8c589fe7aab5b3fc76dd847b042c15ed19c"
-    },
-    {
-      "path": ".kilo/skills/technical-seo/references/migrations.md",
-      "sha256": "fba8415c769dc3456f250acc6551128bf50ffa921babdc3bfe0784968ee48f9b"
-    },
-    {
-      "path": ".kilo/skills/technical-seo/references/search-data.md",
-      "sha256": "5160a6315d81b76f3ef4de415fa8170e21f1c78b941385453f413b8402ada1c5"
-    },
-    {
-      "path": ".kilo/skills/technical-seo/references/structured-data.md",
-      "sha256": "6a18763540568d964fbfa7b28d67e3b389b25a56691d60783a24bfc12d3e35fd"
-    },
-    {
-      "path": ".kilo/skills/testing-strategy/SKILL.md",
-      "sha256": "68d58bf582eb6106693e140d4bc63ace6aae388267a28c123e7e6d9a7d35337a"
-    },
-    {
-      "path": ".kilo/skills/tool-discovery/SKILL.md",
-      "sha256": "28adbd5728cb49e6f418f6bdc3046ff1f3182011162bb6aceb95e49aa803f291"
-    },
-    {
-      "path": ".kilo/skills/ui-design-system/SKILL.md",
-      "sha256": "d66e2cfe27a8eb750d676bf53765354dc3de8b104632b66cc2d8ad55caff2857"
-    },
-    {
-      "path": ".kilo/skills/ui-kit-construction/SKILL.md",
-      "sha256": "c2bd95f624e27b0fa1335458db865095a59d77cfae614abc53326c4816e822f3"
-    },
-    {
-      "path": ".kilo/skills/visual-art-direction/SKILL.md",
-      "sha256": "79faae4e1655973bb354eb374db7c74a50036359c368e527748fb9ada3bb98fa"
-    },
-    {
-      "path": ".kilo/skills/visual-parity-review/SKILL.md",
-      "sha256": "a6c796c3953c4dc9bea23107030d6a4418ab83ace5b3459fefd67dbdf1b663c0"
-    },
-    {
-      "path": ".kilo/skills/web-strategy/SKILL.md",
-      "sha256": "3976a1fe873baa1c91b7059e3d6be06999c40b87d17c99afa406e78425fdda1f"
-    },
-    {
-      "path": ".kilo/skills/webapp-testing/SKILL.md",
-      "sha256": "22fcf6b35f5e722ba417397d1a2ea16054061a93b5a53e90773e8072763188fa"
-    },
-    {
-      "path": ".kilo/skills/woocommerce/SKILL.md",
-      "sha256": "177907856af6164e443800f7ba3989bd472b34f4dc7fd30197a59c909211d866"
-    },
-    {
-      "path": ".kilo/skills/wordpress-content-modeling/SKILL.md",
-      "sha256": "3dc88cdbd39ae2a7b972e32f6fdb4d71aef7b1e195f3d7efda0f52268ec97aaa"
-    },
-    {
-      "path": ".kilo/skills/wordpress-plugin/SKILL.md",
-      "sha256": "b8dd66086352f9244df6c253b2a2cacf815ec1dbb36f5bc931ab4767258790d4"
-    },
-    {
-      "path": ".kilo/skills/wordpress-theme-development/SKILL.md",
-      "sha256": "711a2b1f18912a6bfba4fbbba5cb315f443e52e741e60c74cedbcdda7d55b745"
-    },
-    {
-      "path": ".kilo/skills/wordpress/SKILL.md",
-      "sha256": "874f51cecc718c118e847db3290e700b5a37c72f1d2c9459dcf6a1127feac598"
+      "sha256": "8a1fa6f24395fa891f373bc811e65d694e01f1bd0107c34925033c052dbb2af9"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "72812e03cf04b3410ea40a4b1953c97c4b6bc85425db0f7198d01cad7c2c55e5"
+      "sha256": "102de86b373db24a2160a3105225b80f2823684034346a695a9c1017106613c0"
     }
   ],
-  "addedFiles": [],
-  "removedFiles": [],
+  "addedFiles": [
+    ".agents/skills/cnp-technical-seo/references/audit-method.md",
+    ".agents/skills/cnp-technical-seo/references/indexability-rendering.md",
+    ".agents/skills/cnp-technical-seo/references/international-seo.md",
+    ".agents/skills/cnp-technical-seo/references/migrations.md",
+    ".agents/skills/cnp-technical-seo/references/search-data.md",
+    ".agents/skills/cnp-technical-seo/references/structured-data.md",
+    ".cn-pilot/agent-evals/fixtures/EVAL-006/DECISIONES.md",
+    ".cn-pilot/agent-evals/fixtures/EVAL-006/producto/avatar.svg",
+    ".cn-pilot/agent-evals/fixtures/EVAL-006/producto/index.html",
+    ".cn-pilot/agent-evals/fixtures/EVAL-006/producto/style.css",
+    ".cn-pilot/agent-evals/fixtures/EVAL-006/recursos/aprobada.md",
+    ".cn-pilot/agent-evals/fixtures/EVAL-006/recursos/boceto-archivado.md"
+  ],
+  "removedFiles": [
+    ".cn-pilot/adapters/codex/RUNTIME.md",
+    ".cn-pilot/adapters/codex/generate-skills.mjs",
+    ".cn-pilot/documentacion/CICLO-DE-VIDA.md",
+    ".cn-pilot/documentacion/COMANDOS.md",
+    ".cn-pilot/documentacion/CONFIGURACION-KILO.md",
+    ".cn-pilot/documentacion/CONFIGURACION.md",
+    ".cn-pilot/documentacion/ESTRATEGIA-DE-MODELOS.md",
+    ".cn-pilot/documentacion/FLUJO-DE-EQUIPO.md",
+    ".cn-pilot/documentacion/FLUJO-GIT.md",
+    ".cn-pilot/documentacion/GLOSARIO.md",
+    ".cn-pilot/documentacion/INTERACCION-HUMANA.md",
+    ".cn-pilot/documentacion/SOLUCION-DE-PROBLEMAS.md",
+    ".cn-pilot/perfiles/landing.md",
+    ".cn-pilot/perfiles/mantenimiento.md",
+    ".cn-pilot/perfiles/plugin-wordpress.md",
+    ".cn-pilot/perfiles/sitio-contenido.md",
+    ".cn-pilot/perfiles/sitio-wordpress.md",
+    ".cn-pilot/perfiles/web-personalizada.md",
+    ".cn-pilot/perfiles/woocommerce.md",
+    ".codex/agents/arquitecto.toml",
+    ".codex/agents/desarrollador.toml",
+    ".codex/agents/disenador.toml",
+    ".codex/agents/redactor.toml",
+    ".kilo/agents/arquitecto.md",
+    ".kilo/agents/desarrollador.md",
+    ".kilo/agents/disenador.md",
+    ".kilo/agents/jefe-proyecto.md",
+    ".kilo/agents/redactor.md",
+    ".kilo/commands/cn-actualizar.md",
+    ".kilo/commands/cn-estado.md",
+    ".kilo/commands/commit.md",
+    ".kilo/commands/contenido.md",
+    ".kilo/commands/depurar.md",
+    ".kilo/commands/desplegar-pruebas.md",
+    ".kilo/commands/diagnostico.md",
+    ".kilo/commands/diseno.md",
+    ".kilo/commands/entrega.md",
+    ".kilo/commands/nuevo-proyecto.md",
+    ".kilo/commands/plan.md",
+    ".kilo/commands/preparar-despliegue.md",
+    ".kilo/commands/punto-control.md",
+    ".kilo/skills/accessibility-review/SKILL.md",
+    ".kilo/skills/analytics-instrumentation/SKILL.md",
+    ".kilo/skills/api-integration/SKILL.md",
+    ".kilo/skills/application-ui/SKILL.md",
+    ".kilo/skills/auth-access-control/SKILL.md",
+    ".kilo/skills/automation-integrations/SKILL.md",
+    ".kilo/skills/bricks/SKILL.md",
+    ".kilo/skills/content-blog-seo/SKILL.md",
+    ".kilo/skills/content-page/SKILL.md",
+    ".kilo/skills/creative-web-experience/SKILL.md",
+    ".kilo/skills/database-migrations/SKILL.md",
+    ".kilo/skills/deploy-wordpress/SKILL.md",
+    ".kilo/skills/elementor/SKILL.md",
+    ".kilo/skills/environment-dependency-management/SKILL.md",
+    ".kilo/skills/existing-site-audit/SKILL.md",
+    ".kilo/skills/form-experience/SKILL.md",
+    ".kilo/skills/frontend-architecture/SKILL.md",
+    ".kilo/skills/frontend-responsive/SKILL.md",
+    ".kilo/skills/git-checkpoint/SKILL.md",
+    ".kilo/skills/maintenance-operations/SKILL.md",
+    ".kilo/skills/motion-interaction/SKILL.md",
+    ".kilo/skills/page-composition/SKILL.md",
+    ".kilo/skills/performance-review/SKILL.md",
+    ".kilo/skills/product-discovery/SKILL.md",
+    ".kilo/skills/release-deployment/SKILL.md",
+    ".kilo/skills/security-review/SKILL.md",
+    ".kilo/skills/source-grounded-development/SKILL.md",
+    ".kilo/skills/systematic-debugging/SKILL.md",
+    ".kilo/skills/technical-seo/SKILL.md",
+    ".kilo/skills/technical-seo/references/audit-method.md",
+    ".kilo/skills/technical-seo/references/indexability-rendering.md",
+    ".kilo/skills/technical-seo/references/international-seo.md",
+    ".kilo/skills/technical-seo/references/migrations.md",
+    ".kilo/skills/technical-seo/references/search-data.md",
+    ".kilo/skills/technical-seo/references/structured-data.md",
+    ".kilo/skills/testing-strategy/SKILL.md",
+    ".kilo/skills/tool-discovery/SKILL.md",
+    ".kilo/skills/ui-design-system/SKILL.md",
+    ".kilo/skills/ui-kit-construction/SKILL.md",
+    ".kilo/skills/visual-art-direction/SKILL.md",
+    ".kilo/skills/visual-parity-review/SKILL.md",
+    ".kilo/skills/web-strategy/SKILL.md",
+    ".kilo/skills/webapp-testing/SKILL.md",
+    ".kilo/skills/woocommerce/SKILL.md",
+    ".kilo/skills/wordpress-content-modeling/SKILL.md",
+    ".kilo/skills/wordpress-plugin/SKILL.md",
+    ".kilo/skills/wordpress-theme-development/SKILL.md",
+    ".kilo/skills/wordpress/SKILL.md"
+  ],
   "migrations": [
     {
       "id": "cn-pilot-1x-to-2x-foundation",

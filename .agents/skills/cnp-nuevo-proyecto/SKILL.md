@@ -3,6 +3,6 @@ name: cnp-nuevo-proyecto
 description: Inicia u orienta el proyecto con el contexto y los materiales que ya existen.
 ---
 
-# CN Pilot: nuevo-proyecto
+# nuevo-proyecto
 
-Sigue `.cn-pilot/adapters/codex/RUNTIME.md` y carga el procedimiento canónico completo desde `.kilo/commands/nuevo-proyecto.md`, junto con los recursos enlazados que sean necesarios. Ejecuta el contrato canónico para la tarea actual; esta entrada no lo reemplaza.
+Abre el contexto pertinente y los recursos que aporten al encargo. Determina objetivo y rutas activas con las fuentes existentes. Pregunta solo por decisiones materiales que no puedas recuperar. Si la persona pide preparar el proyecto, registra lo confirmado en los documentos útiles y respeta ese límite. Si pide un resultado, avanza directamente. Consulta [el núcleo](../../../.cn-pilot/NUCLEO.md) para memoria y rutas.

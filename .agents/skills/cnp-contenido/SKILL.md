@@ -3,6 +3,6 @@ name: cnp-contenido
 description: Prepara contenido y SEO para una página, sección o artículo.
 ---
 
-# CN Pilot: contenido
+# contenido
 
-Sigue `.cn-pilot/adapters/codex/RUNTIME.md` y carga el procedimiento canónico completo desde `.kilo/commands/contenido.md`, junto con los recursos enlazados que sean necesarios. Ejecuta el contrato canónico para la tarea actual; esta entrada no lo reemplaza.
+Identifica audiencia, voz, fuente y destino. Usa cnp-content-page o cnp-content-blog-seo según el entregable. Conserva hechos verificables, marca vacíos y distingue borrador de publicación.
